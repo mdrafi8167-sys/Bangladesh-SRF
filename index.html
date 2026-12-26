@@ -30,7 +30,7 @@ const R=new THREE.WebGLRenderer({antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;document.body.appendChild(R.domElement);
 const cam=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.5,500);
 onresize=()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)};
-let scene,sun,hemi,rain,P,car,boxes,traffic,peds,police,goal,riding,wanted,time=9,raining=false,run=false,mapName;
+let idle=[],scene,sun,hemi,rain,P,car,boxes,traffic,peds,police,goal,riding,wanted,time=9,raining=false,run=false,mapName;
 
 const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
 function add(par,geo,c,x,y,z,o){const m=new THREE.Mesh(geo,c.isMaterial?c:mat(c,o));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m}
@@ -60,7 +60,7 @@ function boxVehicle(type,color){const g=new THREE.Group(),shine={metalness:.5,ro
 const MODELS={'গাড়ি':['car.glb',4.6,Math.PI],'সিএনজি':['cng.glb',2.9,Math.PI],'মোটরসাইকেল':['bike.glb',2.1,Math.PI/2],traffic:['dodge_charger car.glb',4.6,Math.PI]};
 const loader=new THREE.GLTFLoader(),cache={};
 function load(f){return cache[f]||(cache[f]=new Promise((ok,no)=>loader.load(encodeURI(f),g=>ok(g.scene),undefined,no)))}
-function vehicle(type,color,key){const o=new THREE.Group(),temp=boxVehicle(type,color),M=MODELS[key||type];o.add(temp);
+function vehicle(type,color,key){const o=new THREE.Group(),temp=boxVehicle(type,color),M=MODELS[key||type];o.add(temp);o.userData.type=type;
  if(M)load(M[0]).then(src=>{const m=src.clone(true);m.traverse(c=>{if(c.isMesh){c.castShadow=c.receiveShadow=true;if(c.material.map){c.material.map.encoding=THREE.LinearEncoding;c.material.needsUpdate=true}}});
   const w=new THREE.Group();w.add(m);w.rotation.y=M[2];w.updateMatrixWorld(true);
   let b=new THREE.Box3().setFromObject(w);const size=b.getSize(new V());w.scale.setScalar(M[1]/Math.max(size.x,size.z));w.updateMatrixWorld(true);
@@ -122,7 +122,7 @@ function build(name){mapName=name;const M=MAPS[name];scene=new THREE.Scene();sce
  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(drops,3));rain=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaaccff,size:.18}));scene.add(rain);
  P=person([0xc1121f,0x1d4e89,0x1b7f3b,0xf2b705,0xffffff][S.dress]);P.position.set(8,0,8);scene.add(P);
  car=null;spawn();riding=false;wanted=0;police=null;
- traffic=[];for(let i=0;i<10;i++){const k=Object.keys(CARS)[i%5],m=vehicle(k,CARS[k].c,k=='গাড়ি'?'traffic':k),ax=i%2,d=i%4<2?1:-1;scene.add(m);traffic.push({m,ax,d,t:rnd(-140,140),v:rnd(6,11)})}
+ idle=[];traffic=[];for(let i=0;i<10;i++){const k=Object.keys(CARS)[i%5],m=vehicle(k,CARS[k].c,k=='গাড়ি'?'traffic':k),ax=i%2,d=i%4<2?1:-1;scene.add(m);traffic.push({m,ax,d,t:rnd(-140,140),v:rnd(6,11)})}
  peds=[];for(let i=0;i<16;i++){const m=person(Math.random()*0xffffff);m.position.set(i%2?7.5:-7.5,0,rnd(-130,130));m.d=i%3?1:-1;scene.add(m);peds.push(m)}
  goal=add(scene,new THREE.TorusGeometry(2.5,.3,8,32),new THREE.MeshBasicMaterial({color:0xffd000}),0,2,0);newGoal();
  $('menu').style.display='none';run=true;buttons();say(name+' শহরে স্বাগতম! হলুদ চিহ্নে যান।')}
@@ -130,7 +130,10 @@ function newGoal(){const s=Math.random()<.5?-1:1;goal.position.set(Math.random()
 function spawn(){if(car)scene.remove(car);car=vehicle(S.car,CARS[S.car].c);car.position.set(3,0,P.position.z-6);scene.add(car)}
 function btn(par,t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;par.appendChild(b)}
 function buttons(){const b=$('btns');b.innerHTML='';
- btn(b,'ওঠো / নামো',()=>{if(!riding){if(P.position.distanceTo(car.position)>10)return say('গাড়ির কাছে যান।');riding=true;P.visible=false;P.position.y=0;for(const k in held)held[k]=0;say('চলুন, ভাই!')}else{riding=false;P.visible=true;for(const k in held)held[k]=0;for(const s of[3,-3,0]){const x=car.position.x+s;if(!hit(x,car.position.z,.5)){P.position.set(x,0,car.position.z);break}}}});
+ btn(b,'ওঠো / নামো',()=>{if(!riding){const near=v=>P.position.distanceTo(v.position),v=[car,...idle,...traffic.map(c=>c.m)].sort((x,y)=>near(x)-near(y))[0];
+  if(near(v)>10)return say('গাড়ির কাছে যান।');
+  if(v!==car){const i=traffic.findIndex(c=>c.m===v);if(i>=0){traffic.splice(i,1);wanted=10}else idle.splice(idle.indexOf(v),1);idle.push(car);car=v}
+  riding=true;P.visible=false;P.position.y=0;for(const k in held)held[k]=0;say('চলুন, ভাই!')}else{riding=false;P.visible=true;for(const k in held)held[k]=0;for(const s of[3,-3,0]){const x=car.position.x+s;if(!hit(x,car.position.z,.5)){P.position.set(x,0,car.position.z);break}}}});
  btn(b,'গ্যারেজ',garage);
  btn(b,'পোশাক',()=>{const c=[0xc1121f,0x1d4e89,0x1b7f3b,0xf2b705,0xffffff];S.dress=(S.dress+1)%5;P.shirt.material.color.set(c[S.dress]);save()});
  btn(b,'বৃষ্টি',()=>raining=!raining);btn(b,'মেনু',menu)}
@@ -150,7 +153,7 @@ const walk=(m,t)=>m.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*9+i*Math.PI)*.6)
 
 function update(dt,now){
  const ix=joy.x+(keys.d||0)-(keys.a||0)+(held.r||0)-(held.l||0),iy=joy.y+(keys.s||0)-(keys.w||0)+(held.rev||0)-(held.gas||0),me=riding?car:P;
- const max=riding?CARS[S.car].s:held.run?13:7,sp=held.brake?0:Math.max(-1,Math.min(1,-iy))*max;
+ const max=riding?CARS[car.userData.type].s:held.run?13:7,sp=held.brake?0:Math.max(-1,Math.min(1,-iy))*max;
  if(!riding||Math.abs(sp)>.5)me.rotation.y-=ix*dt*2.2*(sp<0?-1:1);
  const nx=me.position.x-Math.sin(me.rotation.y)*sp*dt,nz=me.position.z-Math.cos(me.rotation.y)*sp*dt;
  if(!hit(nx,nz,riding?1.3:.4))me.position.set(nx,me.position.y,nz);
@@ -159,7 +162,7 @@ function update(dt,now){
  for(const id of['lp','rp'])$(id).style.display=riding?'flex':'none';
  $('fp').style.display=$('joy').style.display=riding?'none':'';if(!riding)$('fp').style.display='flex';
  $('knob').style.transform=`translate(${joy.x*35}px,${joy.y*35}px)`;
- if(A){engine.frequency.value=50+Math.abs(sp)*5;eg.gain.value=riding&&S.car!='রিকশা'?.05:0;rg2.gain.value=raining?.04:0}
+ if(A){engine.frequency.value=50+Math.abs(sp)*5;eg.gain.value=riding&&car.userData.type!='রিকশা'?.05:0;rg2.gain.value=raining?.04:0}
  minimap(me);
  walk(P,!riding&&Math.abs(sp)>.3?now:0);
  const green=Math.floor(now/8)%2;
