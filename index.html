@@ -14,7 +14,7 @@ button{font:600 16px inherit;padding:12px 18px;border:0;border-radius:8px;backgr
 #menu{z-index:5;position:fixed;inset:0;background:linear-gradient(#0b3d2e,#061a14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:auto}
 #menu button{min-width:240px}
 #home{position:fixed;inset:0;z-index:6;background:#000;display:flex;align-items:center;justify-content:center}
-#art{position:relative;width:min(100vw,calc(100vh*1672/941));aspect-ratio:1672/941;background:url(home.jpg) center/100% 100%}
+#art{position:relative;width:100%;height:100%;background:url(home.jpg) center/100% 100%}
 #art button{position:absolute;background:transparent;padding:0;min-width:0;font-size:min(1.6vw,2.8vh)}#art button:active{background:#fff4}
 </style></head><body>
 <div id="hud"></div><div id="msg"></div><div id="btns"></div><div id="menu"></div><div id="home"><div id="art"></div></div><canvas id="map" width="120" height="120"></canvas>
@@ -92,7 +92,7 @@ function sound(){if(A){S.mute?A.suspend():A.resume();return}try{A=new(window.Aud
  const buf=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const n=A.createBufferSource();n.buffer=buf;n.loop=true;rg2=A.createGain();rg2.gain.value=0;n.connect(rg2).connect(A.destination);n.start()}catch(e){}}
 function horn(){if(!A)return;for(const hz of[392,494]){const o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=hz;g.gain.value=.08;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.4)}}
-addEventListener('pointerdown',sound);addEventListener('click',()=>A&&(S.mute?A.suspend():A.resume()));
+addEventListener('pointerdown',sound);addEventListener('click',()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock('landscape')).catch(()=>{})});addEventListener('click',()=>A&&(S.mute?A.suspend():A.resume()));
 function landmark(name){const at=(x,z)=>boxes.push([x,z,.6,.6]);
  if(name=='রাঙামাটি'){box(scene,44,.08,30,0x1f7fae,40,.05,45,{metalness:.5,roughness:.2});box(scene,48,.2,4,0x8a5a32,40,.15,45);
   for(const x of[20,60])for(const z of[42.5,47.5]){box(scene,1,9,1,0xc1121f,x,4.5,z);at(x,z)}
@@ -146,11 +146,11 @@ function buttons(){const b=$('btns');b.innerHTML='';
  btn(b,'গ্যারেজ',garage);
  btn(b,'পোশাক',()=>{const c=[0xc1121f,0x1d4e89,0x1b7f3b,0xf2b705,0xffffff];S.dress=(S.dress+1)%5;P.shirt.material.color.set(c[S.dress]);save()});
  btn(b,'বৃষ্টি',()=>raining=!raining);btn(b,'মেনু',menu)}
-function screen(title){$('home').style.display='none';run=false;if(A){eg.gain.value=0;rg2.gain.value=0}const m=$('menu');m.style.display='flex';m.innerHTML='<h1>'+title+'</h1>';return m}
+function panel(title){$('home').style.display='none';run=false;if(A){eg.gain.value=0;rg2.gain.value=0}const m=$('menu');m.style.display='flex';m.innerHTML='<h1>'+title+'</h1>';return m}
 let inGame=false,last_map=Object.keys(MAPS)[0];
-function maps(){const m=screen('ম্যাপ বেছে নিন');for(const n in MAPS)btn(m,n,()=>build(n));btn(m,'ফিরে যান',menu)}
-function about(){const m=screen('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম। Version 1.0.0</p>');btn(m,'ফিরে যান',menu)}
-function menu(){screen('');inGame=false;$('menu').style.display='none';$('btns').innerHTML='';$('home').style.display='flex';
+function maps(){const m=panel('ম্যাপ বেছে নিন');for(const n in MAPS)btn(m,n,()=>build(n));btn(m,'ফিরে যান',menu)}
+function about(){const m=panel('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম। Version 1.0.0</p>');btn(m,'ফিরে যান',menu)}
+function menu(){panel('');inGame=false;$('menu').style.display='none';$('btns').innerHTML='';$('home').style.display='flex';
  const a=$('art');a.innerHTML='';
  const spot=(x,y,w,h,f,label,text,bg)=>{const b=document.createElement('button');Object.assign(b.style,{left:x/16.72+'%',top:y/9.41+'%',width:w/16.72+'%',height:h/9.41+'%'});b.ariaLabel=label;if(text){b.textContent=text;b.style.background=bg}b.onclick=()=>{sound();f()};a.appendChild(b)};
  spot(25,297,348,60,()=>build(last_map),'Play');spot(25,367,338,56,maps,'Map');spot(25,429,338,54,garage,'Garage');
@@ -161,7 +161,7 @@ function menu(){screen('');inGame=false;$('menu').style.display='none';$('btns')
  spot(1329,752,318,121,()=>say('নতুন ম্যাপ শীঘ্রই আসছে।'),'More maps');
  spot(1084,20,172,42,garage,'Money','৳ '+S.money,'#14171f');spot(1272,20,150,42,()=>say('সফল মিশন: '+S.done),'Level','লেভেল '+(1+Math.floor(S.done/3)),'#14171f');
  spot(1453,18,62,48,()=>{S.mute=!S.mute;save();say(S.mute?'শব্দ বন্ধ':'শব্দ চালু')},'Sound');spot(1522,18,60,48,()=>say('সফল মিশন: '+S.done),'Stats');spot(1590,18,60,48,()=>say('বের হতে ব্রাউজার ট্যাবটি বন্ধ করুন।'),'Exit')}
-function garage(){if(inGame&&riding)return say('আগে গাড়ি থেকে নামুন।');const m=screen('গ্যারেজ: ৳'+S.money);
+function garage(){if(inGame&&riding)return say('আগে গাড়ি থেকে নামুন।');const m=panel('গ্যারেজ: ৳'+S.money);
  const close=()=>{if(!inGame)return menu();$('menu').style.display='none';run=true};
  for(const k in CARS){const own=S.own.includes(k);btn(m,k+(own?' (আপনার)':' ৳'+CARS[k].p),()=>{if(!own){if(S.money<CARS[k].p)return say('টাকা যথেষ্ট নেই।');S.money-=CARS[k].p;S.own.push(k)}S.car=k;save();spawn();close()})}
  btn(m,'ফিরে যান',close)}
