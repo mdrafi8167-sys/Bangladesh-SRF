@@ -123,6 +123,12 @@ function minimap(me){const c=$('map').getContext('2d'),k=.4,dot=(x,z,col,n)=>{c.
  for(const b of boxes)dot(b[0],b[1],'#bbb',2);
  dot(car.position.x,car.position.z,'#4cc9f0',5);dot(goal.position.x,goal.position.z,'#ffd000',8);if(police)dot(police.position.x,police.position.z,'#f00',7);
  c.save();c.translate(60+me.position.x*k,60+me.position.z*k);c.rotate(-me.rotation.y);c.fillStyle='#fff';c.beginPath();c.moveTo(0,-7);c.lineTo(4,5);c.lineTo(-4,5);c.fill();c.restore()}
+// বাড়ির মডেল: [ফাইল, সর্বোচ্চ কয়টা বসবে]
+const HOUSES=[['house.glb',4],['village_house.glb',7],['building.glb',7]];
+function houseModel(k,x,z,w,fallback){load(HOUSES[k][0]).then(src=>{const m=src.clone(true);m.traverse(c=>{if(c.isMesh){c.receiveShadow=true;const q=c.material;if(q.map){q.map.encoding=THREE.LinearEncoding;q.needsUpdate=true}}});
+ const g=new THREE.Group();g.add(m);g.rotation.y=x>0?-Math.PI/2:Math.PI/2;g.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(g);const size=b.getSize(new V());g.scale.setScalar(w/Math.max(size.x,size.z));g.updateMatrixWorld(true);
+ b=new THREE.Box3().setFromObject(g);const c=b.getCenter(new V());g.position.set(x-c.x,-b.min.y,z-c.z);fallback.forEach(f=>f.parent&&f.parent.remove(f));city.add(g)}).catch(()=>{})}
+let city;
 function build(name){inGame=true;last_map=name;$('home').style.display='none';mapName=name;const M=MAPS[name];scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,60,260);
  hemi=new THREE.HemisphereLight(0xcfe8ff,0x55452f,.7);sun=new THREE.DirectionalLight(0xfff0d0,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:250});scene.add(hemi,sun,sun.target);boxes=[];
@@ -131,12 +137,14 @@ function build(name){inGame=true;last_map=name;$('home').style.display='none';ma
  for(const rot of[0,Math.PI/2]){const r=new THREE.Group();r.rotation.y=rot;scene.add(r);box(r,12,.1,300,0x2b2d30,0,rot?.01:.02,0);
   for(let z=-145;z<150;z+=8)if(Math.abs(z)>8)box(r,.25,.02,3,0xeeeeee,0,.09,z);
   for(const x of[-7.5,7.5])for(const s of[-1,1])box(r,3,.2,139,0x9a948a,x,.06,s*79.5)}
+ city=scene;let houses=0;const total=HOUSES.reduce((n,h)=>n+h[1],0);
  landmark(name);const reserved=(x,z)=>x>12&&x<70&&z>14&&z<80;
  const signs=['চায়ের দোকান','মুদি দোকান','ভাতের হোটেল','ফার্মেসি','মিষ্টি ঘর','মোবাইল সার্ভিস'];
  for(let i=0,t=0;i<M.n&&t<2000;t++){const x=rnd(-120,120),z=rnd(-140,140),w=rnd(6,10),h=rnd(4,i%5?10:22),front=i<30;
   const px=front?(i%2?14:-14):x,pz=front?-112+Math.floor(i/2)*16+(i>13?16:0):z;
   if(Math.abs(px)<13||Math.abs(pz)<13||reserved(px,pz)||hit(px,pz,w/2+1))continue;i++;
-  box(scene,w,h,w,new THREE.MeshStandardMaterial({map:facade()}),px,h/2,pz);box(scene,w+.4,.3,w+.4,0x777066,px,h,pz);boxes.push([px,pz,w/2,w/2]);
+  const walls=box(scene,w,h,w,new THREE.MeshStandardMaterial({map:facade()}),px,h/2,pz),roof=box(scene,w+.4,.3,w+.4,0x777066,px,h,pz);boxes.push([px,pz,w/2,w/2]);
+  if(!front&&Math.abs(px)<60&&houses<total){let k=houses%3;if(k==0&&houses>=12)k=1;houses++;houseModel(k,px,pz,w,[walls,roof])}
   if(front){const s=signs[i%6],sg=add(scene,new THREE.PlaneGeometry(w*.9,1.4),new THREE.MeshBasicMaterial({map:tex(g=>{g.fillStyle='#0b5d3b';g.fillRect(0,0,512,96);g.fillStyle='#fff';g.font='bold 56px sans-serif';g.textAlign='center';g.fillText(T(s),256,68)},512,96)}),px-Math.sign(px)*(w/2+.05),3,pz);sg.rotation.y=px>0?-Math.PI/2:Math.PI/2}}
  for(let i=0;i<150;i++){const x=rnd(-140,140),z=rnd(-140,140);if(Math.abs(x)<10||Math.abs(z)<10||reserved(x,z)||hit(x,z,2))continue;
   add(scene,new THREE.CylinderGeometry(.2,.35,3,7),0x6b4a2b,x,1.5,z);add(scene,new THREE.IcosahedronGeometry(rnd(1.3,2.4),1),0x2e6b30,x,3.8,z,{flatShading:true});boxes.push([x,z,.3,.3])}
@@ -169,7 +177,7 @@ function settings(){const m=panel('সেটিংস / Settings');const lang=l=
  btn(m,'English',()=>lang('en'));if(S.lang=='en')m.lastChild.textContent='English ✓';
  btn(m,S.mute?'Sound: OFF':'Sound: ON',()=>{S.mute=!S.mute;save();settings()});if(S.lang!='en')m.lastChild.textContent=S.mute?'শব্দ: বন্ধ':'শব্দ: চালু';
  btn(m,'ঠিক আছে',menu)}
-function about(){const m=panel('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>'+T('বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।')+' Version 1.0.0</p>');btn(m,'ফিরে যান',menu)}
+function about(){const m=panel('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>'+T('বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।')+' Version 1.0.0</p><p style="font-size:12px;width:100%;text-align:center">3D models (CC-BY-4.0, resized): Suburban House – Bogdan Strielecki; Old Russian house – Yury Misiyuk; Ghetto Hood Graffiti Detroit Building #1 – theshadefilms (sketchfab.com)</p>');btn(m,'ফিরে যান',menu)}
 function menu(){panel('');inGame=false;$('menu').style.display='none';$('btns').innerHTML='';$('home').style.display='flex';
  const a=$('art');a.innerHTML='';
  const spot=(x,y,w,h,f,label,text,bg)=>{const b=document.createElement('button');Object.assign(b.style,{left:x/16.72+'%',top:y/9.41+'%',width:w/16.72+'%',height:h/9.41+'%'});b.ariaLabel=label;if(text){b.textContent=T(text);b.style.background=bg}b.onclick=()=>{sound();f()};a.appendChild(b)};
