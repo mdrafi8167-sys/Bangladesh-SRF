@@ -95,6 +95,8 @@ const SEATS={'গাড়ি':[-.4,-.15,.1,.65],'বাস':[-.7,1.1,-3.3,.8],'
 function removeDriver(v){if(v.userData.driver){v.remove(v.userData.driver);v.userData.driver=null}}
 function addDriver(v,shirt,look){removeDriver(v);const t=v.userData.type,[x,y,z,k]=SEATS[t],d=person(shirt,look),open=t=='মোটরসাইকেল'||t=='রিকশা';
  d.position.set(x,y,z);d.scale.setScalar(k);d.legs.forEach(l=>{l.rotation.x=1.2;l.visible=open});d.arms.forEach(a=>a.rotation.x=1.1);v.add(d);v.userData.driver=d}
+function showError(t){run=false;const m=$('menu');$('home').style.display='none';m.style.display='flex';m.innerHTML='';const p=document.createElement('p');p.textContent='Error: '+t;p.style.width='90%';m.appendChild(p);btn(m,'মেনু',menu)}
+onerror=(msg,src,line)=>{showError(msg+' (line '+line+')')};
 const hit=(x,z,r)=>Math.abs(x)>lim||Math.abs(z)>lim||(real&&solid(x,z,r))||boxes.some(b=>Math.abs(x-b[0])<b[2]+r&&Math.abs(z-b[1])<b[3]+r);
 
 const HALF={'রিকশা':[.8,1.5],'সিএনজি':[.9,1.5],'মোটরসাইকেল':[.3,1.1],'গাড়ি':[1.1,2.4],'বাস':[1.4,4]};
@@ -211,7 +213,7 @@ $('map').onclick=openMap;
 let drag;$('bigc').onpointerdown=e=>drag=[e.clientX,e.clientY];$('bigc').onpointerup=$('bigc').onpointercancel=()=>drag=null;
 $('bigc').onpointermove=e=>{if(!drag)return;view.x-=(e.clientX-drag[0])/view.k;view.z-=(e.clientY-drag[1])/view.k;drag=[e.clientX,e.clientY];drawMap()};
 function build(name){if(OSM[name]&&!DATA[name]){$('home').style.display='none';panel('ম্যাপ লোড হচ্ছে...');
-  return fetch(OSM[name][0]).then(x=>x.json()).then(async j=>{const more=await fetch(OSM[name][0].replace('.json','_shops.json')).then(x=>x.json()).then(x=>x.elements).catch(()=>[]);DATA[name]=j.elements.concat(more);build(name)}).catch(()=>{DATA[name]=null;delete OSM[name];say(name+': ম্যাপ লোড হয়নি।');build(name)})}
+  return fetch(OSM[name][0]).then(x=>x.json()).then(async j=>{const more=await fetch(OSM[name][0].replace('.json','_shops.json')).then(x=>x.json()).then(x=>x.elements).catch(()=>[]);DATA[name]=j.elements.concat(more);build(name)}).catch(e=>showError(name+' ম্যাপ: '+e.message))}
  real=!!OSM[name];lim=real?420:145;inGame=true;last_map=name;$('home').style.display='none';mapName=name;const M=MAPS[name];scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,60,260);
  hemi=new THREE.HemisphereLight(0xcfe8ff,0x55452f,.7);sun=new THREE.DirectionalLight(0xfff0d0,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:250});scene.add(hemi,sun,sun.target);boxes=[];
