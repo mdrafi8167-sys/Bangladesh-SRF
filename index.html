@@ -153,15 +153,15 @@ function osmCity(name){const[,la,lo]=OSM[name],k=111320*Math.cos(la*Math.PI/180)
  paths=[];grid={};boxes=[];box(scene,1100,1,1100,MAPS[name].g,0,-.5,0);
  mini=document.createElement('canvas');mini.width=mini.height=1000;const mc=mini.getContext('2d');mc.fillStyle='#1d3b2a';mc.fillRect(0,0,1000,1000);
  const poly=(q,col)=>{mc.fillStyle=col;mc.beginPath();q.forEach(([x,z],i)=>mc[i?'lineTo':'moveTo'](x+500,z+500));mc.fill()};
- const W={trunk:11,primary:10,secondary:8,tertiary:7,unclassified:6,residential:5,footway:2,path:2},road=[],water=[],blds=[];
- for(const e of DATA[name]){const t=e.tags||{};if(!e.geometry)continue;const q=xz(e.geometry);
-  const label=t['name:bn']||t.name||t['name:en'];if(label&&!(t.highway&&names.some(n=>n.bn==label))){const m=t.highway?q[Math.floor(q.length/2)]:[q.reduce((a,v)=>a+v[0],0)/q.length,q.reduce((a,v)=>a+v[1],0)/q.length];names.push({x:m[0],z:m[1],bn:label,en:t['name:en']||t.name||label,road:!!t.highway})}
+ const shops=[],W={trunk:11,primary:10,secondary:8,tertiary:7,unclassified:6,residential:5,footway:2,path:2},road=[],water=[],blds=[];
+ for(const e of DATA[name]){const t=e.tags||{};if(!e.geometry&&e.type!='node')continue;const q=e.geometry?xz(e.geometry):[];
+  const label=t['name:bn']||t.name||t['name:en'];if(e.type=='node'){if(label&&e.lat){const[[x,z]]=xz([e]);shops.push({x,z,name:label});names.push({x,z,bn:label,en:t['name:en']||label})}continue}if(label&&!(t.highway&&names.some(n=>n.bn==label))){const m=t.highway?q[Math.floor(q.length/2)]:[q.reduce((a,v)=>a+v[0],0)/q.length,q.reduce((a,v)=>a+v[1],0)/q.length];names.push({x:m[0],z:m[1],bn:label,en:t['name:en']||t.name||label,road:!!t.highway})}
   if(t.highway){const w=W[t.highway.replace('_link','')]||3.5,y=.03+w*.004,l=[0];
    for(let i=0;i+1<q.length;i++){const[a,b]=q[i],[c,d]=q[i+1],n=Math.hypot(c-a,d-b)||1,ox=-(d-b)/n*w/2,oz=(c-a)/n*w/2,ex=(c-a)/n*w/4,ez=(d-b)/n*w/4;l.push(l[i]+Math.hypot(c-a,d-b));
     road.push(a-ex+ox,y,b-ez+oz,a-ex-ox,y,b-ez-oz,c+ex+ox,y,d+ez+oz,c+ex+ox,y,d+ez+oz,a-ex-ox,y,b-ez-oz,c+ex-ox,y,d+ez-oz)}
    mc.strokeStyle='#999';mc.lineWidth=w;mc.beginPath();q.forEach(([x,z],i)=>mc[i?'lineTo':'moveTo'](x+500,z+500));mc.stroke();
    if(w>=5&&l[l.length-1]>30)paths.push({p:q,l,w,len:l[l.length-1]})}
-  else if(t.building&&q.length>3){q.pop();blds.push({q,h:+t['building:levels']*3||4+(e.id%5)*1.8,c:e.id%6,x:q.reduce((a,v)=>a+v[0],0)/q.length,z:q.reduce((a,v)=>a+v[1],0)/q.length})}
+  else if(t.building&&q.length>3){q.pop();blds.push({q,name:t['name:bn']||t.name,h:+t['building:levels']*3||4+(e.id%5)*1.8,c:e.id%6,x:q.reduce((a,v)=>a+v[0],0)/q.length,z:q.reduce((a,v)=>a+v[1],0)/q.length})}
   else if(t.natural=='water'&&q.length>3){q.pop();water.push(q);index(q);poly(q,'#2a7fb8')}}
  mesh(road,null,mat(0x3a3d42,{roughness:.95}));
  const flat=(q,y,out)=>{for(const f of THREE.ShapeUtils.triangulateShape(q.map(v=>new THREE.Vector2(v[0],v[1])),[]))for(const i of f)out.push(q[i][0],y,q[i][1])};
@@ -169,16 +169,29 @@ function osmCity(name){const[,la,lo]=OSM[name],k=111320*Math.cos(la*Math.PI/180)
  blds.sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));
  const walls=[...Array(6)].map(()=>[[],[]]),roofs=[];let houses=0;const total=HOUSES.reduce((n,h)=>n+h[1],0);
  blds.forEach((b,i)=>{const{q,h}=b;index(q);poly(q,'#c9c1b4');
-  if(houses<total&&i%3==0){const size=Math.max(...q.map(v=>Math.hypot(v[0]-b.x,v[1]-b.z)))*1.5;if(size>5&&size<16){let n=houses%3;if(n==0&&houses>=12)n=1;houses++;const x=b.x,z=b.z,lo2=[];
+  if(!b.name&&houses<total&&i%3==0){b.model=1;const size=Math.max(...q.map(v=>Math.hypot(v[0]-b.x,v[1]-b.z)))*1.5;if(size>5&&size<16){let n=houses%3;if(n==0&&houses>=12)n=1;houses++;const x=b.x,z=b.z,lo2=[];
      const fb=box(scene,size*.8,h,size*.8,0xb8ab98,x,h/2,z);houseModel(n,x,z,size,[fb]);return}}
   const[pos,uv]=walls[b.c];let u=0;
   for(let j=0;j<q.length;j++){const[a,c]=q[j],[d,e]=q[(j+1)%q.length],n=Math.hypot(d-a,e-c),v=h/12,u2=u+n/12;
    pos.push(a,0,c,d,0,e,a,h,c,a,h,c,d,0,e,d,h,e);uv.push(u,0,u2,0,u,v,u,v,u2,0,u2,v);u=u2}
   flat(q,h,roofs)});
  walls.forEach(([pos,uv])=>{const t=facade();t.wrapS=t.wrapT=THREE.RepeatWrapping;mesh(pos,uv,new THREE.MeshStandardMaterial({map:t,roughness:.85}))});
- mesh(roofs,null,mat(0x8a8178));
+ mesh(roofs,null,mat(0x8a8178));decorate(blds.filter(b=>!b.model),shops);
  for(let i=0,n=0;i<900&&n<200;i++){const pa=anyPath(),[x,z,dx,dz]=along(pa,rnd(0,pa.len)),o=(pa.w/2+rnd(2,7))*(i%2?1:-1),tx=x-dz*o,tz=z+dx*o;if(solid(tx,tz,1.5))continue;n++;
   add(scene,new THREE.CylinderGeometry(.2,.3,3,6),0x6b4a2b,tx,1.5,tz).castShadow=false;add(scene,new THREE.IcosahedronGeometry(rnd(1.3,2.2),0),0x2e6b30,tx,3.8,tz,{flatShading:true})}}
+function sign(t,x,y,z,a,w){const m=new THREE.MeshBasicMaterial({map:tex(g=>{g.fillStyle='#0b5d3b';g.fillRect(0,0,512,96);g.fillStyle='#fff';g.font='bold 50px sans-serif';g.textAlign='center';g.fillText(t,256,66,490)},512,96)});const o=add(scene,new THREE.PlaneGeometry(w,w*.19),m,x,y,z);o.rotation.y=a;o.castShadow=false}
+function decorate(blds,shops){const pts=[],side=[],dash=[];
+ for(const pa of paths){for(let d=0;d<pa.len;d+=4){const[x,z]=along(pa,d);pts.push([x,z])}
+  if(pa.w>=6)for(let d=3;d<pa.len-3;d+=8){const[x,z,dx,dz]=along(pa,d),y=.09,a=dz*.12,b=-dx*.12,e=dx*1.5,f=dz*1.5;dash.push(x-e+a,y,z-f+b,x-e-a,y,z-f-b,x+e+a,y,z+f+b,x+e+a,y,z+f+b,x-e-a,y,z-f-b,x+e-a,y,z+f-b)}
+  for(let i=0;i+1<pa.p.length;i++){const[a,b]=pa.p[i],[c,d]=pa.p[i+1],n=Math.hypot(c-a,d-b)||1,w=pa.w/2+1.6,ox=-(d-b)/n*w,oz=(c-a)/n*w;side.push(a+ox,.015,b+oz,a-ox,.015,b-oz,c+ox,.015,d+oz,c+ox,.015,d+oz,a-ox,.015,b-oz,c-ox,.015,d-oz)}}
+ mesh(side,null,mat(0x9a948a));mesh(dash,null,mat(0xeeeeee));
+ const near=(x,z)=>{let best=1e9;for(const[a,b]of pts){const d=(a-x)**2+(b-z)**2;if(d<best)best=d}return Math.sqrt(best)};
+ for(const s of shops){let b=null,best=20;for(const q of blds){const d=Math.hypot(q.x-s.x,q.z-s.z);if(!q.name&&d<best){best=d;b=q}}if(b)b.name=s.name;else sign(s.name,s.x,3,s.z,0,4)}
+ const kinds=['চায়ের দোকান','মুদি দোকান','ভাতের হোটেল','ফার্মেসি','মিষ্টি ঘর','মোবাইল সার্ভিস'];let count=0;
+ blds.forEach((b,i)=>{if(count>=70||(!b.name&&i%3!=1))return;let f=null;const q=b.q;
+  for(let j=0;j<q.length;j++){const[a,c]=q[j],[d,e]=q[(j+1)%q.length],len=Math.hypot(d-a,e-c);if(len<3)continue;let nx=(e-c)/len,nz=-(d-a)/len;const mx=(a+d)/2,mz=(c+e)/2;if(inPoly(mx+nx*.3,mz+nz*.3,q)){nx=-nx;nz=-nz}
+   const dist=near(mx+nx*3,mz+nz*3);if(!f||dist<f.dist)f={dist,mx,mz,nx,nz,len}}
+  if(!f||(!b.name&&f.dist>9))return;count++;sign(b.name||T(kinds[count%6]),f.mx+f.nx*.15,Math.min(3,b.h-.6),f.mz+f.nz*.15,Math.atan2(f.nx,f.nz),Math.min(7,f.len*.9))})}
 function moveTraffic(c,dt,me){const pa=c.path,[x,z,dx,dz]=along(pa,c.t),fx=dx*c.d,fz=dz*c.d,o=pa.w/4,pos=new V(x+fz*o,0,z-fx*o);
  if(pos.distanceTo(me.position)>5)c.t+=c.v*c.d*dt;if(c.t>pa.len){c.t=pa.len;c.d=-1}if(c.t<0){c.t=0;c.d=1}
  c.m.position.copy(pos);c.m.rotation.y=Math.atan2(-fx,-fz)}
@@ -198,7 +211,7 @@ $('map').onclick=openMap;
 let drag;$('bigc').onpointerdown=e=>drag=[e.clientX,e.clientY];$('bigc').onpointerup=$('bigc').onpointercancel=()=>drag=null;
 $('bigc').onpointermove=e=>{if(!drag)return;view.x-=(e.clientX-drag[0])/view.k;view.z-=(e.clientY-drag[1])/view.k;drag=[e.clientX,e.clientY];drawMap()};
 function build(name){if(OSM[name]&&!DATA[name]){$('home').style.display='none';panel('ম্যাপ লোড হচ্ছে...');
-  return fetch(OSM[name][0]).then(x=>x.json()).then(j=>{DATA[name]=j.elements;build(name)}).catch(()=>{DATA[name]=null;delete OSM[name];say(name+': ম্যাপ লোড হয়নি।');build(name)})}
+  return fetch(OSM[name][0]).then(x=>x.json()).then(async j=>{const more=await fetch(OSM[name][0].replace('.json','_shops.json')).then(x=>x.json()).then(x=>x.elements).catch(()=>[]);DATA[name]=j.elements.concat(more);build(name)}).catch(()=>{DATA[name]=null;delete OSM[name];say(name+': ম্যাপ লোড হয়নি।');build(name)})}
  real=!!OSM[name];lim=real?420:145;inGame=true;last_map=name;$('home').style.display='none';mapName=name;const M=MAPS[name];scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,60,260);
  hemi=new THREE.HemisphereLight(0xcfe8ff,0x55452f,.7);sun=new THREE.DirectionalLight(0xfff0d0,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:250});scene.add(hemi,sun,sun.target);boxes=[];
