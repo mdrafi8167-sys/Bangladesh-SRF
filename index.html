@@ -124,7 +124,7 @@ function minimap(me){const c=$('map').getContext('2d'),k=.4,dot=(x,z,col,n)=>{c.
  dot(car.position.x,car.position.z,'#4cc9f0',5);dot(goal.position.x,goal.position.z,'#ffd000',8);if(police)dot(police.position.x,police.position.z,'#f00',7);
  c.save();c.translate(60+me.position.x*k,60+me.position.z*k);c.rotate(-me.rotation.y);c.fillStyle='#fff';c.beginPath();c.moveTo(0,-7);c.lineTo(4,5);c.lineTo(-4,5);c.fill();c.restore()}
 // বাড়ির মডেল: [ফাইল, সর্বোচ্চ কয়টা বসবে]
-const HOUSES=[['house.glb',4],['village_house.glb',7],['building.glb',7]];
+const HOUSES=[['house.glb',4],['village house.glb',7],['building.glb',7]];
 function houseModel(k,x,z,w,fallback){load(HOUSES[k][0]).then(src=>{const m=src.clone(true);m.traverse(c=>{if(c.isMesh){c.receiveShadow=true;const q=c.material;if(q.map){q.map.encoding=THREE.LinearEncoding;q.needsUpdate=true}}});
  const g=new THREE.Group();g.add(m);g.rotation.y=x>0?-Math.PI/2:Math.PI/2;g.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(g);const size=b.getSize(new V());g.scale.setScalar(w/Math.max(size.x,size.z));g.updateMatrixWorld(true);
  b=new THREE.Box3().setFromObject(g);const c=b.getCenter(new V());g.position.set(x-c.x,-b.min.y,z-c.z);fallback.forEach(f=>f.parent&&f.parent.remove(f));city.add(g)}).catch(()=>{})}
