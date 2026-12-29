@@ -33,7 +33,7 @@ const CARS={'রিকশা':{s:9,p:0,c:0xc1121f},'সিএনজি':{s:15,p:
 let S={money:300,done:0,own:['রিকশা'],car:'রিকশা',dress:5,char:0,mod:{},my:{n:'আমার চরিত্র',d:5}};
 try{Object.assign(S,JSON.parse(localStorage.srf||'{}'))}catch(e){}
 const save=()=>{try{localStorage.srf=JSON.stringify(S)}catch(e){}};
-const EN='যশোর=Jashore|চট্টগ্রাম=Chattogram|রাঙামাটি=Rangamati|কক্সবাজার=Cox’s Bazar|রিকশা=Rickshaw|সিএনজি=CNG|মোটরসাইকেল=Motorbike|গাড়ি=Car|বাস=Bus|আমার চরিত্র=My Character|রাফি=Rafi|সাকিব=Sakib|তানভীর=Tanvir|নুসরাত=Nusrat|মিতু=Mitu| লোড হয়নি।= failed to load.|হর্ন=Horn|পেছনে=Reverse|ব্রেক=Brake|গ্যাস=Gas|দৌড়=Run|লাফ=Jump|ঘুষি=Punch|পুলিশ: মারামারি বন্ধ করুন!=Police: Stop fighting!|চায়ের দোকান=Tea Stall|মুদি দোকান=Grocery|ভাতের হোটেল=Rice Hotel|ফার্মেসি=Pharmacy|মিষ্টি ঘর=Sweet Shop|মোবাইল সার্ভিস=Mobile Service| শহরে স্বাগতম! হলুদ চিহ্নে যান।=: welcome! Go to the yellow marker.|ওঠো / নামো=Enter / Exit|গাড়ির কাছে যান।=Go closer to a vehicle.|চলুন, ভাই!=Let’s go!|গ্যারেজ=Garage|মডিফাই করুন=Modify|মডিফাই=Modify|পোশাকের রং বদলান=Change outfit color|পোশাক=Outfit|বৃষ্টি=Rain|মেনু=Menu|ম্যাপ বেছে নিন=Select Map|ফিরে যান=Back|বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।=An open world game in Bangladeshi cities.|শব্দ বন্ধ=Sound off|শব্দ চালু=Sound on|বের হতে ব্রাউজার ট্যাবটি বন্ধ করুন।=Close the browser tab to quit.|নতুন ম্যাপ শীঘ্রই আসছে।=New maps coming soon.|সফল মিশন: =Missions done: |লেভেল =Level |আগে গাড়ি থেকে নামুন।=Exit the vehicle first.|(আপনার)=(owned)|টাকা যথেষ্ট নেই।=Not enough money.|চরিত্র বেছে নিন=Choose Character|নিজের মতো বানান=Create your own|লাল=Red|নীল=Blue|সবুজ=Green|হলুদ=Yellow|সাদা=White|কালো=Black|সোনালি=Gold|ঠিক আছে=OK|নাম লিখুন=Enter name|চরিত্রের নাম=Character name|মেয়ে=Female|ছেলে=Male|ত্বকের রং=Skin color|চুলের রং=Hair color|শার্টের রং=Shirt color|প্যান্টের রং=Pant color|দাড়ি: আছে=Beard: yes|দাড়ি: নেই=Beard: no|চশমা: আছে=Glasses: yes|চশমা: নেই=Glasses: no|নিজের মুখের ছবি=Use my face photo|ছবি সরান=Remove photo| রং= paint|ইঞ্জিন=Engine|নিয়ন লাগানো=Neon installed|নিয়ন লাইট=Neon light|পুলিশ: এই! গাড়ি থামান!=Police: Hey! Stop!|পুলিশ: ২০০ টাকা জরিমানা।=Police: 200 taka fine.|পুলিশ!=Police!|মিশন সফল! =Mission complete! | টাকা পেলেন।= taka earned.|বসো=Crouch|কাজ=Action|নামো=Exit|বিরতি=Paused|চালিয়ে যান=Resume|হাসপাতাল থেকে ফিরলেন।=You are back from hospital.|ম্যাপ লোড হচ্ছে...=Loading map...|: ম্যাপ লোড হয়নি।=: map failed to load.|আপনার গাড়ি=Your vehicle|আপনি=You|ফুলের বাগান=Flower Garden|কন্টেইনার বন্দর=Container Port|ঝুলন্ত ব্রিজ=Hanging Bridge|সমুদ্র সৈকত=Sea Beach|জানালা বন্ধ=Close window|জানালা খোলো=Open window|বাইরে যান=Go outside|ভেতরে যান=Go inside|দরজা বন্ধ=Close door|দরজা খোলো=Open door|বাড়ির ভেতরে=Inside the house|উপরের পোশাক=Top|নিচের পোশাক=Bottom|নিজের কাপড়ের ছবি=Use my fabric photo|কাপড়ের ছবি সরান=Remove fabric photo|টি-শার্ট=T-shirt|শার্ট=Shirt|পাঞ্জাবি=Panjabi|হুডি=Hoodie|জার্সি=Jersey|কামিজ=Kameez|শাড়ি=Saree|জিন্স=Jeans|প্যান্ট=Pant|লুঙ্গি=Lungi|মিশন=Mission| মি.= m'.split('|').map(x=>x.normalize().split('=')).sort((a,b)=>b[0].length-a[0].length);
+const EN='যশোর=Jashore|চট্টগ্রাম=Chattogram|রাঙামাটি=Rangamati|কক্সবাজার=Cox’s Bazar|রিকশা=Rickshaw|সিএনজি=CNG|মোটরসাইকেল=Motorbike|গাড়ি=Car|বাস=Bus|আমার চরিত্র=My Character|রাফি=Rafi|সাকিব=Sakib|তানভীর=Tanvir|নুসরাত=Nusrat|মিতু=Mitu| লোড হয়নি।= failed to load.|হর্ন=Horn|পেছনে=Reverse|ব্রেক=Brake|গ্যাস=Gas|দৌড়=Run|লাফ=Jump|ঘুষি=Punch|পুলিশ: মারামারি বন্ধ করুন!=Police: Stop fighting!|চায়ের দোকান=Tea Stall|মুদি দোকান=Grocery|ভাতের হোটেল=Rice Hotel|ফার্মেসি=Pharmacy|মিষ্টি ঘর=Sweet Shop|মোবাইল সার্ভিস=Mobile Service| শহরে স্বাগতম! হলুদ চিহ্নে যান।=: welcome! Go to the yellow marker.|ওঠো / নামো=Enter / Exit|গাড়ির কাছে যান।=Go closer to a vehicle.|চলুন, ভাই!=Let’s go!|গ্যারেজ=Garage|মডিফাই করুন=Modify|মডিফাই=Modify|পোশাকের রং বদলান=Change outfit color|পোশাক=Outfit|বৃষ্টি=Rain|মেনু=Menu|ম্যাপ বেছে নিন=Select Map|ফিরে যান=Back|বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।=An open world game in Bangladeshi cities.|শব্দ বন্ধ=Sound off|শব্দ চালু=Sound on|বের হতে ব্রাউজার ট্যাবটি বন্ধ করুন।=Close the browser tab to quit.|নতুন ম্যাপ শীঘ্রই আসছে।=New maps coming soon.|সফল মিশন: =Missions done: |লেভেল =Level |আগে গাড়ি থেকে নামুন।=Exit the vehicle first.|(আপনার)=(owned)|টাকা যথেষ্ট নেই।=Not enough money.|চরিত্র বেছে নিন=Choose Character|নিজের মতো বানান=Create your own|লাল=Red|নীল=Blue|সবুজ=Green|হলুদ=Yellow|সাদা=White|কালো=Black|সোনালি=Gold|ঠিক আছে=OK|নাম লিখুন=Enter name|চরিত্রের নাম=Character name|মেয়ে=Female|ছেলে=Male|ত্বকের রং=Skin color|চুলের রং=Hair color|শার্টের রং=Shirt color|প্যান্টের রং=Pant color|দাড়ি: আছে=Beard: yes|দাড়ি: নেই=Beard: no|চশমা: আছে=Glasses: yes|চশমা: নেই=Glasses: no|নিজের মুখের ছবি=Use my face photo|ছবি সরান=Remove photo| রং= paint|ইঞ্জিন=Engine|নিয়ন লাগানো=Neon installed|নিয়ন লাইট=Neon light|পুলিশ: এই! গাড়ি থামান!=Police: Hey! Stop!|পুলিশ: ২০০ টাকা জরিমানা।=Police: 200 taka fine.|পুলিশ!=Police!|মিশন সফল! =Mission complete! | টাকা পেলেন।= taka earned.|বসো=Crouch|কাজ=Action|নামো=Exit|বিরতি=Paused|চালিয়ে যান=Resume|হাসপাতাল থেকে ফিরলেন।=You are back from hospital.|ম্যাপ লোড হচ্ছে...=Loading map...|: ম্যাপ লোড হয়নি।=: map failed to load.|আপনার গাড়ি=Your vehicle|আপনি=You|ফুলের বাগান=Flower Garden|কন্টেইনার বন্দর=Container Port|ঝুলন্ত ব্রিজ=Hanging Bridge|সমুদ্র সৈকত=Sea Beach|জানালা বন্ধ=Close window|জানালা খোলো=Open window|বাইরে যান=Go outside|ভেতরে যান=Go inside|দরজা বন্ধ=Close door|দরজা খোলো=Open door|বাড়ির ভেতরে=Inside the house|উপরের পোশাক=Top|নিচের পোশাক=Bottom|নিজের কাপড়ের ছবি=Use my fabric photo|কাপড়ের ছবি সরান=Remove fabric photo|টি-শার্ট=T-shirt|শার্ট=Shirt|পাঞ্জাবি=Panjabi|হুডি=Hoodie|জার্সি=Jersey|কামিজ=Kameez|শাড়ি=Saree|জিন্স=Jeans|প্যান্ট=Pant|লুঙ্গি=Lungi|জেল বন্ধ=Lock cell|জেল খোলো=Open cell|অ্যাঞ্জেলিকা=Angelica|পার্ক=Park|মিশন=Mission| মি.= m'.split('|').map(x=>x.normalize().split('=')).sort((a,b)=>b[0].length-a[0].length);
 const T=t=>{t=String(t);if(S.lang!='en')return t;t=t.normalize();for(const[a,b]of EN)t=t.split(a).join(b);return t.replace(/[\u09e6-\u09ef]/g,c=>c.charCodeAt(0)-0x9e6)};
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.LinearEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.physicallyCorrectLights=true;document.body.appendChild(R.domElement);
@@ -50,6 +50,7 @@ function facade(){const base=`hsl(${rnd(10,60)},${rnd(6,28)}%,${rnd(42,66)}%)`;r
 
 const DRESS=[0xc1121f,0x1d4e89,0x1b7f3b,0xf2b705,0xffffff,0x15151a];
 const CHARS=[{n:'রাফি',d:5,top:3},{n:'সাকিব',d:1,top:1,skin:0xc98f68,pant:0x8a7a5c},{n:'তানভীর',d:2,top:2,bottom:1,skin:0xb87c55,beard:1},{n:'নুসরাত',d:0,top:5,girl:1,pant:0xeeeeee},{n:'মিতু',d:3,top:6,girl:1,skin:0xd9a57e,pant:0x1b4d3e}];
+CHARS.push({n:'অ্যাঞ্জেলিকা',d:0,model:'angelica.glb'});
 CHARS.push(S.my);
 // ---- পোশাক আর SRF লোগো ----
 const TOPS=['টি-শার্ট','শার্ট','পাঞ্জাবি','হুডি','জার্সি','কামিজ','শাড়ি'],BOTTOMS=['জিন্স','প্যান্ট','লুঙ্গি'];
@@ -62,7 +63,10 @@ function fabric(kind){return cache2[kind]||(cache2[kind]=(()=>{const t=tex(g=>{c
  for(let i=0;i<2600;i++){g.fillStyle=i%2?'#00000018':'#ffffff1c';g.fillRect(rnd(0,256),rnd(0,128),kind=='denim'?1:2,kind=='denim'?4:1)}},256,128);
  if(kind!='logo'){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1)}return t})())}
 function logo(par,w,x,y,z,ry){const m=new THREE.MeshBasicMaterial({map:fabric('logo'),transparent:true,side:THREE.FrontSide});m.name='logo';const o=add(par,new THREE.PlaneGeometry(w,w/2),m,x,y,z);o.rotation.y=ry;o.castShadow=false;return o}
-function person(shirt,L={}){const g=new THREE.Group(),skin=L.skin||0xe0ac84,hair=L.hair||0x140d0b,C=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,16),S3=r=>new THREE.SphereGeometry(r,16,12);
+function put(obj,size,byHeight,x,z,ry,par){const w=new THREE.Group();w.add(obj);w.rotation.y=ry;w.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(w);const d=b.getSize(new V());w.scale.setScalar(size/(byHeight?d.y:Math.max(d.x,d.z)));w.updateMatrixWorld(true);b=new THREE.Box3().setFromObject(w);const c=b.getCenter(new V());w.position.set(x-c.x,-b.min.y,z-c.z);(par||scene).add(w);return w}
+function modelPerson(file){const g=new THREE.Group();g.legs=[new THREE.Group(),new THREE.Group()];g.arms=[new THREE.Group(),new THREE.Group()];g.shirt=new THREE.Mesh(new THREE.BufferGeometry(),mat(0xffffff));
+ load(file).then(src=>put(src.clone(true),2.1,true,0,0,Math.PI,g)).catch(()=>{});return g}
+function person(shirt,L={}){if(L.model)return modelPerson(L.model);const g=new THREE.Group(),skin=L.skin||0xe0ac84,hair=L.hair||0x140d0b,C=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,16),S3=r=>new THREE.SphereGeometry(r,16,12);
  const top=L.top!=null?L.top:(L.girl?5:0),bot=L.bottom||0,sm=mat(top==4?0x006a4e:shirt,{map:fabric('weave'),roughness:.9});
  if(L.cloth){sm.map=new THREE.TextureLoader().load(L.cloth);sm.color.set(0xffffff)}
  const long=top==1||top==2||top==3||top==5,white=mat(0xf4f1ea),leg=bot==0?mat(0xffffff,{map:fabric('denim')}):mat(L.pant||0x222b3d,{map:fabric('weave')});
@@ -103,7 +107,7 @@ function boxVehicle(type,color){const g=new THREE.Group(),shine={metalness:.5,ro
   for(const x of[-w*.3,w*.3]){box(g,.35,.2,.05,0xfff3b0,x,.9,-l/2,{emissive:0x998844});box(g,.35,.2,.05,0xaa0000,x,.9,l/2)}}
  return g}
 // মডেল: [ফাইল, লম্বা (মিটার), ঘোরানো]; সামনের দিক উল্টো হলে ঘোরানোর মান বদলান
-const MODELS={'গাড়ি':['car.glb',4.6,Math.PI],'সিএনজি':['cng.glb',2.9,Math.PI],'মোটরসাইকেল':['bike.glb',2.1,Math.PI/2],traffic:['dodge_charger car.glb',4.6,Math.PI]};
+const MODELS={'গাড়ি':['car.glb',4.6,Math.PI],'সিএনজি':['cng.glb',2.9,Math.PI],'মোটরসাইকেল':['bike.glb',2.1,Math.PI/2],traffic:['dodge_charger car.glb',4.6,Math.PI],'রিকশা':['rickshaw.glb',2.8,Math.PI],pcar:['police_car.glb',5,Math.PI/2],pbike:['police_bike.glb',2.4,Math.PI]};
 const loader=new THREE.GLTFLoader(),cache={};
 // চাপা (quantized) মডেলের মাপ ঠিক রাখতে
 function unpack(c){const g=c.geometry,q=g&&g.attributes.position;if(!q||!q.normalized)return;const A=q.isInterleavedBufferAttribute?q.data.array:q.array,max={Int8Array:127,Uint8Array:255,Int16Array:32767,Uint16Array:65535}[A.constructor.name],f=new Float32Array(q.count*3);
@@ -255,24 +259,31 @@ function closeDoor(){if(swing2){scene.remove(swing2.g);swing2=null}}
 function openDoor(d){closeDoor();const g=new THREE.Group();g.position.set(d.x+d.nx*.14,0,d.z+d.nz*.14);g.rotation.y=Math.atan2(d.nx,d.nz);box(g,1.4,2.4,.02,new THREE.MeshBasicMaterial({color:0x050505}),0,1.2,-.02);
  const h=new THREE.Group();h.position.set(-.7,0,.05);box(h,1.4,2.4,.08,0x7a4f2e,.7,1.2,0);box(h,.08,.2,.14,0xd4af37,1.2,1.15,0);g.add(h);scene.add(g);swing2={g,h,d}}
 function enter(d){const room=new THREE.Scene();room.background=new THREE.Color(0x111111);room.add(new THREE.HemisphereLight(0xffffff,0x665544,.9));const l=new THREE.PointLight(0xfff0d0,.7,20);l.position.set(0,3,0);room.add(l);
- const t=d.name||'',home=!t,food=/চা|হোটেল|Restaurant|Hotel|Tea/i.test(t),wall=home?0xd9c9a8:0xc7d8d2;
+ const jail=d.name=='যশোর থানা',t=d.name||'',home=!t,food=/চা|হোটেল|Restaurant|Hotel|Tea/i.test(t),wall=home?0xd9c9a8:0xc7d8d2;
  box(room,10,.2,10,home?0x8a5a3a:0xbfb8ac,0,-.1,0);box(room,10,3.6,.2,wall,0,1.8,-5);box(room,.2,3.6,10,wall,-5,1.8,0);box(room,.2,3.6,10,wall,5,1.8,0);
  box(room,1.6,2.4,.1,0x5a3a22,0,1.2,4.9);
  const shutters=[];for(const x of[-2.6,2.6]){box(room,1.6,1.3,.05,new THREE.MeshBasicMaterial({color:0x9fd0ff}),x,1.9,-4.88);for(const sd of[-1,1]){const h=new THREE.Group();h.position.set(x+sd*.8,1.9,-4.82);box(h,.8,1.3,.06,0x6b4a2b,-sd*.4,0,0);room.add(h);shutters.push([h,sd])}}
- if(home){box(room,2.2,.5,3.4,0x8a2b2b,-3.6,.25,-2.8);box(room,2,.2,.8,0xffffff,-3.6,.6,-4);box(room,1.6,.1,1,0x6b4a2b,2.6,.8,0);box(room,.15,.8,.15,0x6b4a2b,2.6,.4,0);box(room,3,.7,1,0x2f5d7c,3.2,.35,-3.6);box(room,2,1.1,.1,0x111111,4.85,1.8,1).rotation.y=Math.PI/2}
+ const bars=new THREE.Group();
+ if(jail){for(let x=-4.8;x<=4.8;x+=.32)if(Math.abs(x)>.85)box(room,.08,3.2,.08,0x3a3f45,x,1.6,-1.5);for(const y of[.1,3.2])box(room,10,.12,.14,0x3a3f45,0,y,-1.5);for(let z=-4.8;z<-1.5;z+=.32)box(room,.08,3.2,.08,0x3a3f45,-1.4,1.6,z);
+  bars.position.set(-.85,0,-1.5);for(let x=.1;x<1.7;x+=.32)box(bars,.08,3.1,.08,0x555c63,x,1.6,0);box(bars,1.7,.12,.12,0x555c63,.85,1.6,0);room.add(bars);
+  for(const x of[-3.6,3.6]){box(room,2,.35,.9,0x6b6b6b,x,.4,-4.2);box(room,.8,.12,.7,0xdddddd,x-.5,.65,-4.2)}const pr=person(0xeeeeee,{top:0,bottom:1,pant:0xeeeeee});pr.position.set(-3,0,-3);pr.rotation.y=Math.PI;room.add(pr);
+  box(room,2.6,1,1,0x6b4a2b,3.2,.5,1.4);box(room,.8,.5,.06,0x111111,3.2,1.25,1.4);const oc=officer();oc.position.set(3.2,0,.4);oc.rotation.y=Math.PI;room.add(oc);const g2=officer();g2.position.set(-4,0,1);g2.rotation.y=-2;room.add(g2)}
+ else if(home){box(room,2.2,.5,3.4,0x8a2b2b,-3.6,.25,-2.8);box(room,2,.2,.8,0xffffff,-3.6,.6,-4);box(room,1.6,.1,1,0x6b4a2b,2.6,.8,0);box(room,.15,.8,.15,0x6b4a2b,2.6,.4,0);box(room,3,.7,1,0x2f5d7c,3.2,.35,-3.6);box(room,2,1.1,.1,0x111111,4.85,1.8,1).rotation.y=Math.PI/2}
  else if(food){for(const x of[-3,3])for(const z of[-2,1.5]){box(room,1.6,.1,1,0x8a5a32,x,.8,z);box(room,.15,.8,.15,0x8a5a32,x,.4,z);for(const sd of[-1,1])box(room,.6,.5,.6,0x1d4e89,x+sd*1.2,.25,z)}box(room,3,1,.7,0x6b4a2b,0,.5,-3.4)}
  else{for(const x of[-4.6,4.6])for(let y=.5;y<3;y+=.8){box(room,.7,.08,6,0x6b4a2b,x,y,-1);for(let z=-3.6;z<2;z+=.55)box(room,.35,.4,.35,new THREE.Color().setHSL(Math.random(),.65,.5).getHex(),x,y+.25,z)}box(room,3.4,1,.8,0x6b4a2b,0,.5,-3)}
- if(!home){const k=person(0x1b7f3b);k.position.set(0,0,-4);k.rotation.y=Math.PI;room.add(k)}
- inside={room,d,shutters,open:false,back:P.position.clone()};scene.remove(P);room.add(P);P.position.set(0,0,3.5);P.rotation.y=0;camYaw=0;camPitch=.5;say(t||'বাড়ির ভেতরে')}
+ if(!home&&!jail){const k=person(0x1b7f3b);k.position.set(0,0,-4);k.rotation.y=Math.PI;room.add(k)}
+ inside={room,d,shutters,open:false,jail,gate:false,bars,back:P.position.clone()};scene.remove(P);room.add(P);P.position.set(0,0,3.5);P.rotation.y=0;camYaw=0;camPitch=.5;say(t||'বাড়ির ভেতরে')}
 function leave(){if(!inside)return;inside.room.remove(P);scene.add(P);P.position.copy(inside.back);inside=null;closeDoor()}
 function doorUI(){let d=null,state='';
- if(inside){state='in'+inside.open+(P.position.z>2.5)}else if(!riding){let best=2.6;for(const q of doors){const n=Math.hypot(q.x+q.nx-P.position.x,q.z+q.nz-P.position.z);if(n<best){best=n;d=q}}if(swing2&&swing2.d!==d)closeDoor();if(d)state=(swing2?'o':'c')+d.x+d.z}
+ if(inside){state='in'+inside.open+inside.gate+(P.position.z>2.5)}else if(!riding){let best=2.6;for(const q of doors){const n=Math.hypot(q.x+q.nx-P.position.x,q.z+q.nz-P.position.z);if(n<best){best=n;d=q}}if(swing2&&swing2.d!==d)closeDoor();if(d)state=(swing2?'o':'c')+d.x+d.z}
  if(state===doorState)return;doorState=state;const b=$('door');b.innerHTML='';if(!state)return;
- if(inside){btn(b,inside.open?'জানালা বন্ধ':'জানালা খোলো',()=>inside.open=!inside.open);if(P.position.z>2.5)btn(b,'বাইরে যান',leave)}
+ if(inside){if(inside.jail)btn(b,inside.gate?'জেল বন্ধ':'জেল খোলো',()=>inside.gate=!inside.gate);btn(b,inside.open?'জানালা বন্ধ':'জানালা খোলো',()=>inside.open=!inside.open);if(P.position.z>2.5)btn(b,'বাইরে যান',leave)}
  else if(swing2){btn(b,'ভেতরে যান',()=>enter(d));btn(b,'দরজা বন্ধ',closeDoor)}else btn(b,'দরজা খোলো',()=>openDoor(d))}
 function roomUpdate(dt,now){const ix=joy.x+(keys.d||0)-(keys.a||0),iy=joy.y+(keys.s||0)-(keys.w||0),mag=Math.min(1,Math.hypot(ix,iy)),sp=mag>.1?mag*(held.run?6:3.5):0;
+ const oz=P.position.z,ox=P.position.x;
  if(sp){P.rotation.y=camYaw+Math.atan2(-ix,-iy);const f=v=>Math.max(-4.3,Math.min(4.3,v));P.position.set(f(P.position.x-Math.sin(P.rotation.y)*sp*dt),0,f(P.position.z-Math.cos(P.rotation.y)*sp*dt))}
- walk(P,sp?now:0);for(const[h,sd]of inside.shutters)h.rotation.y+=((inside.open?-sd*1.9:0)-h.rotation.y)*Math.min(1,dt*6);
+ walk(P,sp?now:0); if(inside.jail){inside.bars.rotation.y+=((inside.gate?1.9:0)-inside.bars.rotation.y)*Math.min(1,dt*6);if((oz+1.5)*(P.position.z+1.5)<0&&!(inside.gate&&Math.abs(P.position.x)<.8))P.position.z=oz;if(P.position.z<-1.5&&(ox+1.4)*(P.position.x+1.4)<0)P.position.x=ox}
+ for(const[h,sd]of inside.shutters)h.rotation.y+=((inside.open?-sd*1.9:0)-h.rotation.y)*Math.min(1,dt*6);
  $('knob').style.transform=`translate(${joy.x*35}px,${joy.y*35}px)`;
  const f=v=>Math.max(-4.6,Math.min(4.6,v));cam.position.set(f(P.position.x+Math.sin(camYaw)*4.5),3,f(P.position.z+Math.cos(camYaw)*4.5));cam.lookAt(P.position.x,1.3,P.position.z)}
 function moveTraffic(c,dt,me){const pa=c.path,[x,z,dx,dz]=along(pa,c.t),fx=dx*c.d,fz=dz*c.d,o=pa.w/4,pos=new V(x+fz*o,0,z-fx*o);
@@ -299,7 +310,7 @@ function waveNormal(){const c=document.createElement('canvas');c.width=c.height=
  for(let y=0;y<256;y++)for(let x=0;x<256;x++){let dx=0,dy=0;for(const[a,b,h]of W){const d=Math.cos((a*x+b*y)*k)*h;dx+=d*a/8;dy+=d*b/8}const n=Math.hypot(dx,dy,1),i=(y*256+x)*4;im.data[i]=128-dx/n*127;im.data[i+1]=128-dy/n*127;im.data[i+2]=128+127/n;im.data[i+3]=255}
  g.putImageData(im,0,0);return new THREE.CanvasTexture(c)}
 function waterMat(rx,ry){waveTex=waveTex||waveNormal();const t=waveTex.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.needsUpdate=true;waves.push(t);
- return new THREE.MeshStandardMaterial({color:0x1b6f8c,metalness:.65,roughness:.12,normalMap:t,normalScale:new THREE.Vector2(.6,.6),envMapIntensity:1.6,side:THREE.DoubleSide})}
+ return new THREE.MeshStandardMaterial({color:0x1b6f8c,metalness:.65,roughness:.12,normalMap:t,normalScale:new THREE.Vector2(.6,.6),envMapIntensity:1.6,side:THREE.DoubleSide,userData:{water:1}})}
 function waterPlane(w,d,x,y,z){const o=add(scene,new THREE.PlaneGeometry(w,d),waterMat(w/14,d/14),x,y,z);o.rotation.x=-Math.PI/2;o.castShadow=false}
 function boat(path){const g=new THREE.Group();box(g,1.6,.5,4.2,0x6b3f22,0,.3,0);for(const e of[-1,1])box(g,1.1,.5,1.2,0x6b3f22,0,.45,e*2.4).rotation.x=e*.35;box(g,1.4,.1,1.8,0xc9a96a,0,1.3,.4);for(const x of[-.65,.65])box(g,.08,.8,.08,0x4a2c17,x,.9,.4);
  const m=person(0x1d4e89);m.scale.setScalar(.7);m.position.set(0,.3,-1.4);g.add(m);scene.add(g);boats.push({g,path,t:Math.random()*100})}
@@ -320,6 +331,7 @@ const arches=()=>canvasTex(128,256,c=>{c.fillStyle='#a3231f';c.fillRect(0,0,128,
 const glass=(frame,fill,rx,ry)=>canvasTex(64,64,c=>{c.fillStyle=frame;c.fillRect(0,0,64,64);c.fillStyle=fill;c.fillRect(3,3,58,58);c.fillStyle='#ffffff25';c.fillRect(8,8,18,48)},rx,ry);
 function arc(g,R,h,span,y,m){add(g,new THREE.CylinderGeometry(R,R,h,24,1,true,Math.PI-span/2,span),m,0,y,R-2);return span/2}
 const PLACES={
+ park:g=>{const world=scene;load('trees.glb').then(src=>{if(world===scene)put(src.clone(true),30,false,0,0,0,g);}).catch(()=>{})},
  dc:g=>{const m=lit(arches()),red=mat(0x8e1f1c);const b=add(g,new THREE.BoxGeometry(36,11,12),m,0,5.5,0);box(g,37,.6,13,0xf3efe6,0,11.2,0);box(g,36,.8,12,red,0,11.8,0);
   for(let x=-18;x<=18;x+=4)for(const z of[-6,6])add(g,new THREE.SphereGeometry(.45,8,6),0xd8d2c4,x,12.7,z);
   for(const x of[-5.5,5.5]){box(g,1.6,7,1.6,red,x,3.5,11);box(g,2,.5,2,0xf3efe6,x,7.2,11)}
@@ -336,17 +348,27 @@ const PLACES={
   box(g,6,34,6,0xf4f4f2,0,17,-1.5);for(const e of[-1,1])box(g,4,32,7,0xf4f4f2,e*Math.sin(a)*24,16,22-Math.cos(a)*24).rotation.y=-e*a;add(g,new THREE.PlaneGeometry(2,28),lit(glass('#f4f4f2','#3c6f8f',1,9)),0,18,1.55);board(g,['সফটওয়্যার টেকনোলজি পার্ক'],10,1.3,0,3.5,1.6,'#14445c','#fff')},
  clock:g=>{add(g,new THREE.CylinderGeometry(.8,3.2,11,4),0xefeadd,0,5.5,0);box(g,2.4,3,2.4,0xefeadd,0,12.3,0);const face=canvasTex(128,128,c=>{c.fillStyle='#fff';c.beginPath();c.arc(64,64,60,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=6;c.stroke();c.beginPath();c.moveTo(64,20);c.lineTo(64,64);c.lineTo(96,78);c.stroke()});
   for(const[x,z,a]of[[0,1.22,0],[1.22,0,1.57],[0,-1.22,3.14],[-1.22,0,-1.57]])add(g,new THREE.CircleGeometry(1,20),new THREE.MeshBasicMaterial({map:face}),x,12.5,z).rotation.y=a;board(g,['যশোর'],2.2,1,0,10.2,1.45,'#efeadd','#c1121f');add(g,new THREE.CylinderGeometry(4.5,4.5,.6,24),0x3d7a2e,0,.3,0)},
- police:g=>{box(g,16,9,9,0xece3c8,0,4.5,0);for(const y of[2.2,7.8])add(g,new THREE.PlaneGeometry(14,1.6),lit(glass('#ece3c8','#2b3b48',8,1)),0,y,4.55);board(g,['যশোর থানা','JASHORE POLICE STATION'],12,2.4,0,5,4.6,'#14357a','#fff');
-  add(g,new THREE.CylinderGeometry(.08,.08,11,6),0xbbbbbb,9,5.5,5);const f=canvasTex(100,60,c=>{c.fillStyle='#006a4e';c.fillRect(0,0,100,60);c.fillStyle='#f42a41';c.beginPath();c.arc(45,30,20,0,7);c.fill()});add(g,new THREE.PlaneGeometry(3,1.8),new THREE.MeshBasicMaterial({map:f,side:THREE.DoubleSide}),10.6,10,5)}};
+ police:g=>{box(g,28,12,10,0xece3c8,0,6,-3);box(g,29,.6,11,0x8e1f1c,0,12.3,-3);box(g,29,.5,10.4,0x8e1f1c,0,4.1,-3);
+  const win=lit(canvasTex(64,64,c=>{c.fillStyle='#7a5a36';c.fillRect(0,0,64,64);c.fillStyle='#2b4a5e';c.fillRect(6,6,52,52);c.fillStyle='#7a5a36';c.fillRect(30,6,4,52);c.fillRect(6,28,52,4);c.fillStyle='#c9c9c9';for(let x=12;x<58;x+=9)c.fillRect(x,6,2,52)}));
+  for(const y of[2.2,6.2,10])for(let x=-11.5;x<=11.5;x+=3.8){if(y<4&&Math.abs(x)<3)continue;if(y>5&&y<8&&Math.abs(x)<7)continue;add(g,new THREE.PlaneGeometry(2,2.1),win,x,y,2.06);box(g,2.3,.18,.35,0xf6f3ea,x,y+1.15,2.15)}
+  board(g,['যশোর থানা','JASHORE POLICE STATION'],13,2.8,0,6.4,2.1,'#14357a','#fff');box(g,7,.4,3,0x14357a,0,3.6,3.4);for(const x of[-3.2,3.2])add(g,new THREE.CylinderGeometry(.22,.22,3.6,10),0xf6f3ea,x,1.8,4.6);box(g,6,.2,3,0x9a948a,0,.1,3.4);
+  add(g,new THREE.CylinderGeometry(.08,.08,11,6),0xbbbbbb,15.5,5.5,4);const f=canvasTex(100,60,c=>{c.fillStyle='#006a4e';c.fillRect(0,0,100,60);c.fillStyle='#f42a41';c.beginPath();c.arc(45,30,20,0,7);c.fill()});add(g,new THREE.PlaneGeometry(3,1.8),new THREE.MeshBasicMaterial({map:f,side:THREE.DoubleSide}),17.1,10,4);
+  for(const x of[-2.4,2.4]){const o=officer();o.position.set(x,0,4);o.rotation.y=Math.PI;g.add(o)}}};
+let parked=[];
+function officer(){const o=person(0x1f3a6b,{top:1,bottom:1,pant:0x111a33});add(o,new THREE.CylinderGeometry(.27,.27,.13,14),0x101c3a,0,2.22,0);box(o,.3,.04,.18,0x101c3a,0,2.17,-.27);add(o,new THREE.CylinderGeometry(.05,.05,.02,8),0xd4af37,0,2.23,-.27).rotation.x=1.57;return o}
+function policeVehicle(type,x,z,ry){const v=vehicle(type,0xf2f2f2,type=='গাড়ি'?'pcar':'pbike');v.position.set(x,0,z);v.rotation.y=ry;const y=type=='গাড়ি'?1.85:1.35;box(v,.35,.18,.3,0xff1111,-.2,y,0,{emissive:0xaa0000});box(v,.35,.18,.3,0x1155ff,.2,y,0,{emissive:0x0033aa});scene.add(v);parked.push(v)}
 // [ধরন, x, z, অর্ধেক চওড়া, অর্ধেক লম্বা, নাম]
-const LANDMARKS=[['jess',278,170,15,8,'জেস টাওয়ার'],['dc',-195,-5,20,13,'জেলা প্রশাসকের কার্যালয়'],['clock',25,-25,5,5,'ঘড়ি স্তম্ভ'],['police',-40,55,11,7,'যশোর থানা'],['glass',90,95,16,10,'কাচের টাওয়ার'],['it',-90,-105,19,11,'সফটওয়্যার টেকনোলজি পার্ক']];
+const LANDMARKS=[['park',-70,-55,16,11,'পার্ক'],['jess',278,170,15,8,'জেস টাওয়ার'],['dc',-195,-5,20,13,'জেলা প্রশাসকের কার্যালয়'],['clock',25,-25,5,5,'ঘড়ি স্তম্ভ'],['police',-40,55,18,11,'যশোর থানা'],['glass',90,95,16,10,'কাচের টাওয়ার'],['it',-90,-105,19,11,'সফটওয়্যার টেকনোলজি পার্ক']];
 function nearestRoad(x,z){let best=null,bd=1e9;for(const pa of paths)for(let d=0;d<pa.len;d+=4){const[a,b]=along(pa,d),n=Math.hypot(a-x,b-z);if(n<bd){bd=n;best=[a,b]}}return best||[x,z+1]}
 function landmarks(blds){const taken=[];for(const[kind,x0,z0,hw,hd,label]of LANDMARKS){let x=x0,z=z0;const need=Math.min(hd+3,12);
   search:for(let rad=0;rad<=90;rad+=6)for(let a=0;a<6.28;a+=.5){const tx=x0+Math.cos(a)*rad,tz=z0+Math.sin(a)*rad;if(clearance(tx,tz)>=need&&taken.every(t=>Math.hypot(t[0]-tx,t[1]-tz)>t[2]+hw)){x=tx;z=tz;break search}}
   taken.push([x,z,hw]);const[px,pz]=nearestRoad(x,z),ry=Math.atan2(px-x,pz-z),c=Math.cos(ry),sn=Math.sin(ry);
   const q=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([a,b])=>[x+a*c+b*sn,z-a*sn+b*c]);
   for(let i=blds.length-1;i>=0;i--){const b=blds[i];if(inPoly(b.x,b.z,q)||Math.hypot(b.x-x,b.z-z)<hw+4||b.q.some(v=>inPoly(v[0],v[1],q)))blds.splice(i,1)}
-  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);PLACES[kind](g);const k=kind=='dc'?.5:.9;index([[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([a,b])=>[x+a*.95*c+b*k*sn,z-a*.95*sn+b*k*c]));names.push({x,z,bn:label,en:label})}
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);PLACES[kind](g);const k=kind=='dc'?.5:.9;const at=(a,b)=>[x+a*c+b*sn,z-a*sn+b*c];
+  if(kind=='police'){index([at(-14,-8),at(14,-8),at(14,2),at(-14,2)]);const[dx,dz]=at(0,2);doors.push({x:dx,z:dz,nx:sn,nz:c,name:'যশোর থানা'});
+   for(const e of[-9,-13.5])policeVehicle('গাড়ি',...at(e,7),ry+Math.PI/2);for(const e of[8,10.5,13])policeVehicle('মোটরসাইকেল',...at(e,6.5),ry)}
+  else index([[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([a,b])=>at(a*.95,b*k)));names.push({x,z,bn:label,en:label})}
  // রাস্তার ওপরে সবুজ সাইনবোর্ড
  const pa=paths.filter(v=>v.w>=7).sort((a,b)=>b.len-a.len)[0];if(pa){const[x,z,dx,dz]=along(pa,pa.len/2),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-dx,-dz);scene.add(g);
   for(const e of[-1,1])box(g,.3,7,.3,0x999999,e*(pa.w/2+1),3.5,0);box(g,pa.w+2,.3,.3,0x999999,0,7,0);board(g,['যশোর শহর ↑','Jashore City'],pa.w,2.6,0,5.6,.2,'#0b6b43','#fff')}}
@@ -391,19 +413,57 @@ function lightsTick(me){const a=(time-6)/12*Math.PI,night=Math.sin(a)<.2;sun.pos
  const near=night?posts.slice().sort((p,q)=>Math.hypot(p[0]-me.position.x,p[1]-me.position.z)-Math.hypot(q[0]-me.position.x,q[1]-me.position.z)):[];
  lamps.forEach((l,i)=>{const p=near[i];l.intensity=p?70:0;if(p)l.position.set(p[0],4.9,p[1])});
  head.intensity=night&&riding?160:0;const fx=-Math.sin(car.rotation.y),fz=-Math.cos(car.rotation.y);head.position.set(car.position.x+fx*2,1.2,car.position.z+fz*2);head.target.position.set(car.position.x+fx*14,0,car.position.z+fz*14)}
+// দাঁড়ানো মানুষ, গাছের বাগান, লেকের পাড়
+function scenery(name){const world=scene;
+ load('people.glb').then(src=>{if(world!==scene)return;src.updateMatrixWorld(true);const list=[];src.traverse(o=>{if(/^NPC[ _]?\d\d[ _]?$/.test(o.name))list.push(o)});
+  list.forEach((n,i)=>{const h=new THREE.Group();h.applyMatrix4(n.parent.matrixWorld);h.add(n.clone(true));let x,z,ry;
+   if(real){const pa=anyPath(),[a,b,dx,dz]=along(pa,rnd(0,pa.len)),o=(pa.w/2+1.3)*(i%2?1:-1);x=a-dz*o;z=b+dx*o;ry=Math.atan2(a-x,b-z)}else{x=i%2?7.8:-7.8;z=-60+i*6;ry=i%2?-Math.PI/2:Math.PI/2}
+   if(!solid(x,z,.4))put(h,1.75,true,x,z,ry)})}).catch(()=>say('people.glb লোড হয়নি।'));
+ const add3=(file,size,x,z)=>load(file).then(src=>{if(world===scene)put(src.clone(true),size,false,x,z,0)}).catch(()=>say(file+' লোড হয়নি।'));
+ if(!real)add3('trees.glb',34,-70,70);
+ if(name=='রাঙামাটি')add3('lake.glb',220,-265,0)}
+// ---- ৬ ধাপের গ্রাফিক্স: instancing, Gerstner ঢেউ, প্রতিফলন, আলোর রশ্মি, রং ----
+const uT={value:0};
+let gfx={water:[],rt:null,cube:null,next:2,sun:null,beam:null,grade:''};
+function gerstner(m,amp){m.onBeforeCompile=sh=>{sh.uniforms.uT=uT;
+ sh.vertexShader=('uniform float uT;\nvec3 wOff,wNor;\nvoid wave(vec2 d,float L,float a,vec2 p){float k=6.2832/L,f=k*(dot(d,p)-sqrt(9.8/k)*uT);wOff+=vec3(d.x*a*cos(f),a*sin(f),d.y*a*cos(f));wNor-=vec3(d.x*k*a*cos(f),0.,d.y*k*a*cos(f))*3.;}\n'+sh.vertexShader)
+ .replace('#include <beginnormal_vertex>',`vec2 wp=(modelMatrix*vec4(position,1.)).xz;wOff=vec3(0.);wNor=vec3(0.,1.,0.);float A=${amp.toFixed(3)};wave(vec2(.8,.6),11.,A*.55,wp);wave(vec2(-.6,.8),7.,A*.3,wp);wave(vec2(.2,-.98),4.5,A*.15,wp);vec3 objectNormal=normalize(wNor);`)
+ .replace('#include <begin_vertex>','vec3 transformed=position+wOff;')};m.customProgramCacheKey=()=>'w'+amp}
+function subdivide(g,max){g=g.index?g.toNonIndexed():g;const P2=g.attributes.position,U=g.attributes.uv,pos=[],uv=[];let budget=14000;
+ const cut=(a,b,c,d)=>{const e=[[a,b,c],[b,c,a],[c,a,b]].sort((x,y)=>Math.hypot(y[0][0]-y[1][0],y[0][2]-y[1][2])-Math.hypot(x[0][0]-x[1][0],x[0][2]-x[1][2]))[0],[p1,p2,p3]=e;
+  if(d<14&&budget>0&&Math.hypot(p1[0]-p2[0],p1[2]-p2[2])>max){budget--;const m=p1.map((v,i)=>(v+p2[i])/2);cut(p1,m,p3,d+1);cut(m,p2,p3,d+1);return}
+  let t=[a,b,c];if((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])<0)t=[a,c,b];for(const v of t){pos.push(v[0],v[1],v[2]);uv.push(v[3],v[4])}};
+ for(let i=0;i+2<P2.count;i+=3){const t=[0,1,2].map(k=>[P2.getX(i+k),P2.getY(i+k),P2.getZ(i+k),U?U.getX(i+k):0,U?U.getY(i+k):0]);cut(...t,0)}
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));o.computeVertexNormals();return o}
+function grass(){const blade=new THREE.ConeGeometry(.07,.45,4);blade.translate(0,.22,0);const N=2500,im=new THREE.InstancedMesh(blade,mat(0x4f8a32,{roughness:1}),N),bush=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.5,0),mat(0x2f6b2a,{flatShading:true}),220),o=new THREE.Object3D();
+ const free=()=>{for(let t=0;t<6;t++){const x=rnd(-140,140),z=rnd(-140,140);if(solid(x,z,.3)&&real)continue;if(real?clearance(x,z)<1.5:(Math.abs(x)<11||Math.abs(z)<11||hit(x,z,.3)))continue;if(real&&wet.some(q=>inPoly(x,z,q)))continue;return[x,z]}return null};
+ for(const[mesh2,count,group]of[[im,N,5],[bush,220,1]]){let c=null;for(let i=0;i<count;i++){if(i%group==0)c=free();const k=c?rnd(.7,1.4):0;o.position.set(c?c[0]+(group>1?rnd(-.5,.5):0):0,group>1?0:.3,c?c[1]+(group>1?rnd(-.5,.5):0):0);o.rotation.y=rnd(0,6.3);o.scale.setScalar(k);o.updateMatrix();mesh2.setMatrixAt(i,o.matrix)}mesh2.frustumCulled=false;mesh2.receiveShadow=true;scene.add(mesh2)}}
+function extras(){grass();gfx.water=[];gfx.next=2;if(gfx.rt){gfx.rt.dispose();gfx.rt=null}
+ scene.traverse(o=>{if(o.isMesh&&o.material.userData.water){if(o.rotation.x){o.geometry.rotateX(o.rotation.x);o.rotation.x=0}o.geometry=subdivide(o.geometry,4);gerstner(o.material,o.geometry.attributes.position.getY(0)>.08?.09:.02);gfx.water.push(o)}});
+ const glow=tex(g=>{const q=g.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,'#fffbe8');q.addColorStop(.25,'#ffd98a88');q.addColorStop(1,'#00000000');g.fillStyle=q;g.fillRect(0,0,128,128)});
+ gfx.sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));gfx.sun.scale.set(110,110,1);scene.add(gfx.sun);
+ const cone=new THREE.ConeGeometry(2.6,4.8,14,1,true);gfx.beam=new THREE.InstancedMesh(cone,new THREE.MeshBasicMaterial({color:0xffc977,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),Math.max(1,posts.length));
+ const o=new THREE.Object3D();posts.forEach(([x,z],i)=>{o.position.set(x,2.5,z);o.updateMatrix();gfx.beam.setMatrixAt(i,o.matrix)});gfx.beam.frustumCulled=false;scene.add(gfx.beam)}
+function gfxTick(dt,me){uT.value=(uT.value+dt)%600;const a=(time-6)/12*Math.PI,h=Math.sin(a);
+ gfx.sun.visible=h>0&&!raining;gfx.sun.position.set(cam.position.x+Math.cos(a)*300,cam.position.y+Math.max(20,h*220),cam.position.z+110);gfx.beam.visible=h<.2&&posts.length>0;
+ const f=raining?'saturate(.75) contrast(1.05) brightness(.95)':h<0?'saturate(.9) contrast(1.12) hue-rotate(6deg)':h<.4?'saturate(1.2) contrast(1.08) sepia(.18)':'saturate(1.12) contrast(1.08)';
+ if(f!==gfx.grade)R.domElement.style.filter=gfx.grade=f;
+ // প্রতিফলন: কয়েক সেকেন্ড পরপর চারপাশের ছবি তোলা হয়
+ if(gfx.water.length&&(gfx.next-=dt)<0){gfx.next=8;const rt=new THREE.WebGLCubeRenderTarget(128),cube=new THREE.CubeCamera(1,450,rt);cube.position.set(me.position.x,2.5,me.position.z);gfx.water.forEach(w=>w.visible=false);gfx.sun.visible=false;cube.update(R,scene);
+  for(const w of gfx.water){w.visible=true;const first=!w.material.envMap;w.material.envMap=rt.texture;if(first)w.material.needsUpdate=true}if(gfx.rt)gfx.rt.dispose();gfx.rt=rt}}
 function build(name){if(OSM[name]&&!DATA[name]){$('home').style.display='none';panel('ম্যাপ লোড হচ্ছে...');
   return fetch(OSM[name][0]).then(x=>x.json()).then(async j=>{const more=await fetch(OSM[name][0].replace('.json','_shops.json')).then(x=>x.json()).then(x=>x.elements).catch(()=>[]);const river=await fetch(OSM[name][0].replace('.json','_river.json')).then(x=>x.json()).then(x=>x.elements).catch(()=>[]);DATA[name]=j.elements.concat(more,river);build(name)}).catch(e=>showError(name+' ম্যাপ: '+e.message))}
  real=!!OSM[name];lim=real?420:145;inGame=true;last_map=name;$('home').style.display='none';mapName=name;const M=MAPS[name];scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,60,260);
  hemi=new THREE.HemisphereLight(0xdceeff,0x514536,.9);sun=new THREE.DirectionalLight(0xfff1dc,2.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.00015;sun.shadow.normalBias=0.025;sun.shadow.radius=4;
  Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:250});scene.add(hemi,sun,sun.target);boxes=[];
  const sky=new THREE.Scene();sky.background=new THREE.Color(0xbfd8ee);box(sky,40,1,40,mat(0x55503f,{roughness:1}),0,-6,0);scene.environment=new THREE.PMREMGenerator(R).fromScene(sky).texture;
- city=scene;makeSky();wet=[];names=[];waves=[];boats=[];doors=[];inside=null;swing2=null;doorState='';$('door').innerHTML='';if(real)osmCity(name);else{
+ city=scene;makeSky();parked=[];wet=[];names=[];waves=[];boats=[];doors=[];inside=null;swing2=null;doorState='';$('door').innerHTML='';if(real)osmCity(name);else{
  box(scene,300,1,300,M.g,0,-.5,0);
  for(const rot of[0,Math.PI/2]){const r=new THREE.Group();r.rotation.y=rot;scene.add(r);box(r,12,.1,300,0x2b2d30,0,rot?.01:.02,0);
   for(let z=-145;z<150;z+=8)if(Math.abs(z)>8)box(r,.25,.02,3,0xeeeeee,0,.09,z);
   for(const x of[-7.5,7.5])for(const s of[-1,1])box(r,3,.2,139,0x9a948a,x,.06,s*79.5)}
  city=scene;let houses=0;const total=HOUSES.reduce((n,h)=>n+h[1],0);
- landmark(name);const lm={'যশোর':'ফুলের বাগান','চট্টগ্রাম':'কন্টেইনার বন্দর','রাঙামাটি':'ঝুলন্ত ব্রিজ','কক্সবাজার':'সমুদ্র সৈকত'}[name];names.push({x:name=='কক্সবাজার'?128:40,z:name=='কক্সবাজার'?0:45,bn:lm,en:T(lm)});const reserved=(x,z)=>x>16&&x<70&&z>14&&z<80;
+ landmark(name);const lm={'যশোর':'ফুলের বাগান','চট্টগ্রাম':'কন্টেইনার বন্দর','রাঙামাটি':'ঝুলন্ত ব্রিজ','কক্সবাজার':'সমুদ্র সৈকত'}[name];names.push({x:name=='কক্সবাজার'?128:40,z:name=='কক্সবাজার'?0:45,bn:lm,en:T(lm)});const reserved=(x,z)=>(x<-45&&x>-95&&z>45&&z<95)||x>16&&x<70&&z>14&&z<80;
  const signs=['চায়ের দোকান','মুদি দোকান','ভাতের হোটেল','ফার্মেসি','মিষ্টি ঘর','মোবাইল সার্ভিস'];
  for(let i=0,t=0;i<M.n&&t<2000;t++){const x=rnd(-120,120),z=rnd(-140,140),w=rnd(6,10),h=rnd(4,i%5?10:22),front=i<30;
   const px=front?(i%2?14:-14):x,pz=front?-112+Math.floor(i/2)*16+(i>13?16:0):z;
@@ -419,13 +479,14 @@ function build(name){if(OSM[name]&&!DATA[name]){$('home').style.display='none';p
  if(M.w){waterPlane(200,400,250,.22,0);box(scene,3,.3,400,0xd9c08a,149,.05,0);for(let i=0;i<3;i++)boat(t=>[158+i*9,((t*(3+i)+i*90)%300)-150])}
  }
  doorMesh();lightsBuild();applyPBR(scene);
+ extras();scenery(name);
  const drops=new Float32Array(4500);for(let i=0;i<4500;i+=3){drops[i]=rnd(-40,40);drops[i+1]=rnd(0,30);drops[i+2]=rnd(-40,40)}
  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(drops,3));rain=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaaccff,size:.18}));scene.add(rain);
  P=me3();hp=100;crouch=false;camYaw=camOff=0;P.position.set(8,0,8);scene.add(P);
  if(real){let best=1e9;for(const pa of paths)for(const[x,z]of pa.p){const d=x*x+z*z;if(d<best&&!solid(x,z,1)){best=d;P.position.set(x,0,z)}}}
  home0=P.position.clone();
  car=null;spawn();riding=false;wanted=0;police=null;
- idle=[];traffic=[];for(let i=0;i<10;i++){const k=Object.keys(CARS)[i%5],m=vehicle(k,CARS[k].c,k=='গাড়ি'?'traffic':k),ax=i%2,d=i%4<2?1:-1;addDriver(m,Math.random()*0xffffff);scene.add(m);const path=real&&anyPath();traffic.push({m,ax,d,path,t:real?rnd(0,path.len):rnd(-140,140),v:rnd(6,11)})}
+ idle=[...parked];traffic=[];for(let i=0;i<10;i++){const k=Object.keys(CARS)[i%5],m=vehicle(k,CARS[k].c,k=='গাড়ি'?'traffic':k),ax=i%2,d=i%4<2?1:-1;addDriver(m,Math.random()*0xffffff);scene.add(m);const path=real&&anyPath();traffic.push({m,ax,d,path,t:real?rnd(0,path.len):rnd(-140,140),v:rnd(6,11)})}
  peds=[];for(let i=0;i<16;i++){const m=person(Math.random()*0xffffff,{top:[0,1,2,3,5,6][i%6],girl:i%6>3,bottom:i%3});m.position.set(i%2?7.5:-7.5,0,rnd(-130,130));m.d=i%3?1:-1;if(real){m.path=anyPath();m.t=rnd(0,m.path.len)}scene.add(m);peds.push(m)}
  goal=add(scene,new THREE.TorusGeometry(2.5,.3,8,32),new THREE.MeshBasicMaterial({color:0xffd000}),0,2,0);newGoal();
  $('menu').style.display='none';run=true;buttons();say(name+' শহরে স্বাগতম! হলুদ চিহ্নে যান।')}
@@ -448,7 +509,7 @@ function settings(){const m=panel('সেটিংস / Settings');const lang=l=
  btn(m,'English',()=>lang('en'));if(S.lang=='en')m.lastChild.textContent='English ✓';
  btn(m,S.mute?'Sound: OFF':'Sound: ON',()=>{S.mute=!S.mute;save();settings()});if(S.lang!='en')m.lastChild.textContent=S.mute?'শব্দ: বন্ধ':'শব্দ: চালু';
  btn(m,'ঠিক আছে',menu)}
-function about(){const m=panel('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>'+T('বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।')+' Version 1.0.0</p><p style="font-size:12px;width:100%;text-align:center">3D models (CC-BY-4.0, resized): Suburban House – Bogdan Strielecki; Old Russian house – Yury Misiyuk; Ghetto Hood Graffiti Detroit Building #1 – theshadefilms (sketchfab.com). Map data © OpenStreetMap contributors</p>');btn(m,'ফিরে যান',menu)}
+function about(){const m=panel('BANGLADESH SRF');m.insertAdjacentHTML('beforeend','<p>'+T('বাংলাদেশের শহরে ওপেন ওয়ার্ল্ড গেম।')+' Version 1.0.0</p><p style="font-size:12px;width:100%;text-align:center">3D models (CC-BY-4.0, resized): Suburban House – Bogdan Strielecki; Old Russian house – Yury Misiyuk; Ghetto Hood Graffiti Detroit Building #1 – theshadefilms (sketchfab.com). Dhaka Metropolitan Police Pickup Car – Arif | 3D Assets; Harley-Davidson Police – Comrade1280; Indian Ricksha – anandmohan662; Lake Shore Drone Scan – Per’s Scan Collection; Low Poly Tree Scene – Nicholas-3D; Angelica – NikZava284; 20 NPC Characters Pack (all CC-BY-4.0, resized, sketchfab.com). Map data © OpenStreetMap contributors</p>');btn(m,'ফিরে যান',menu)}
 function menu(){leave();$('door').innerHTML='';doorState='';panel('');inGame=false;$('menu').style.display='none';$('btns').innerHTML='';$('home').style.display='flex';
  const a=$('art');a.innerHTML='';
  const spot=(x,y,w,h,f,label,text,bg)=>{const b=document.createElement('button');Object.assign(b.style,{left:x/16.72+'%',top:y/9.41+'%',width:w/16.72+'%',height:h/9.41+'%'});b.ariaLabel=label;if(text){b.textContent=T(text);b.style.background=bg}b.onclick=()=>{sound();f()};a.appendChild(b)};
@@ -545,7 +606,7 @@ function update(dt,now){
   else{p.position.z+=p.d*1.5*dt;if(Math.abs(p.position.z)>135)p.d*=-1;p.rotation.y=p.d>0?Math.PI:0}walk(p,now);
   if(riding&&Math.abs(sp)>4&&p.position.distanceTo(car.position)<2){if(p.path)p.t=rnd(0,p.path.len);else p.position.z=rnd(-130,130);wanted=25;say('পুলিশ: এই! গাড়ি থামান!')}}
  if(wanted>0){wanted-=dt;
-  if(!police){police=vehicle('গাড়ি',0x14213d,'traffic');addDriver(police,0x14213d);box(police,1,.3,.4,0xff0000,0,2.4,0,{emissive:0xff0000});police.position.set(3,0,me.position.z+40);scene.add(police)}
+  if(!police){police=vehicle('গাড়ি',0x14213d,'pcar');addDriver(police,0x14213d);box(police,1,.3,.4,0xff0000,0,2.4,0,{emissive:0xff0000});police.position.set(3,0,me.position.z+40);scene.add(police)}
   const d=me.position.clone().sub(police.position);police.rotation.y=Math.atan2(-d.x,-d.z);police.position.add(d.normalize().multiplyScalar(13*dt));
   if(police.position.distanceTo(me.position)<3.5){hp-=30;S.money=Math.max(0,S.money-200);wanted=0;say('পুলিশ: ২০০ টাকা জরিমানা।');save()}}
  if(wanted<=0&&police){scene.remove(police);police=null}
@@ -555,7 +616,7 @@ function update(dt,now){
  scene.background.setHex(raining?0x7d8791:0x9fd0ff).multiplyScalar(day);scene.fog.color.copy(scene.background);
  sun.intensity=day*(raining?.4:1.1);hemi.intensity=.25+day*.5;
  sun.position.copy(me.position).add(new V(40,70,30));sun.target.position.copy(me.position);
- rain.visible=raining;lightsTick(me);soundTick(dt);sky.position.copy(cam.position);sky.material.color.setScalar(raining?day*.6:day);waterTick(dt);rain.position.set(me.position.x,0,me.position.z);
+ rain.visible=raining;lightsTick(me);soundTick(dt);sky.position.copy(cam.position);sky.material.color.setScalar(raining?day*.6:day);waterTick(dt);gfxTick(dt,me);rain.position.set(me.position.x,0,me.position.z);
  const a=rain.geometry.attributes.position;for(let i=1;i<a.array.length;i+=3){a.array[i]-=30*dt;if(a.array[i]<0)a.array[i]=30}a.needsUpdate=true;
  const dist=riding?12:7.5,flat=Math.cos(camPitch)*dist,target=new V(me.position.x+Math.sin(camYaw)*flat,1.5+Math.sin(camPitch)*dist+(riding?1:0),me.position.z+Math.cos(camYaw)*flat);
  cam.position.lerp(target,Math.min(1,dt*10));
