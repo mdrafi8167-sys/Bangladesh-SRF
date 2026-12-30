@@ -5,156 +5,393 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Bangladesh SRF</title>
 <style>
-body{margin:0;overflow:hidden;font-family:system-ui,sans-serif;touch-action:none;user-select:none}
-canvas{display:block}
-#name{position:fixed;left:50%;top:12px;transform:translateX(-50%);color:#1d2a44;font-size:20px;font-weight:800;white-space:nowrap;pointer-events:none}
-#status{position:fixed;left:12px;top:44px;background:#1d2a44;color:#fff;padding:6px 12px;border-radius:10px}
-#hello{position:fixed;right:20px;bottom:24px;width:96px;height:64px;border:0;border-radius:16px;background:#ffd166;font-size:18px;font-weight:700}
+body{margin:0;overflow:hidden;background:#f3c891;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation;user-select:none;font-size:14px}
+[hidden]{display:none!important}
+canvas{display:block;touch-action:none}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:6px 14px;background:#34404a;color:#fff}
+.box{position:fixed;background:rgba(40,50,60,.85);border:1px solid #cfd6dc;border-radius:12px;padding:6px 12px}
+#top{left:10px;top:10px;display:flex;gap:8px}
+#me{right:10px;top:10px;text-align:right}
+#menu{position:fixed;right:10px;top:80px;bottom:90px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#go{position:fixed;right:10px;bottom:12px;width:170px;height:64px;font-size:28px;background:#e3a12b}
+#friends{left:10px;top:66px;width:170px;max-height:55vh;overflow:auto}
+#panel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,80vw);max-height:80vh;overflow:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+#login{position:fixed;inset:0;background:rgba(10,16,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#login input{width:240px;padding:12px;border-radius:10px;border:0;font-size:16px}
+#login button{width:264px}
+#status{left:10px;top:10px}
+#hello,#back{position:fixed;right:20px}
+#hello{bottom:24px;background:#ffd166;color:#222;width:96px;height:64px}
+#back{top:10px}
 </style>
 </head>
 <body>
-<div id="name">Bangladesh SRF</div>
-<div id="status">Loading...</div>
-<button id="hello">Hello</button>
+<div id="home">
+<div id="top"><button id="daily">৳ <span id="coins">0</span> +</button><button id="add">Add Friends</button></div>
+<div class="box" id="me"><b id="pname"></b> · Lv. <span id="plevel">1</span><br>ID: <span id="pid"></span></div>
+<div class="box" id="friends"></div>
+<div id="menu"><button id="bCollection">Collection</button><button id="bCharacters">Characters</button><button id="bShop">Shop</button><button id="bClothes">Clothes</button></div>
+<button id="go">GO ▶</button>
+<div class="box" id="panel" hidden></div>
+</div>
+<div id="login" hidden>
+<h2>Profile banao</h2>
+<input id="uname" maxlength="16" placeholder="Tomar naam" aria-label="Tomar naam">
+<button id="guest">Guest hisebe shuru</button>
+<div id="gbtn"></div>
+<button id="fbbtn" hidden>Facebook diye login</button>
+<div id="err" role="alert"></div>
+</div>
+<div id="game" hidden><div class="box" id="status">Loading...</div><button id="back">Home</button><button id="hello">Hello</button></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#8fd0f0');
-const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 200);
+const $ = (id) => document.getElementById(id);
+const COLORS = { classic: '#27365c', red: '#a8322d', green: '#1f7a4d', white: '#eeeeee', black: '#22222a' };
+const PRICE = { classic: 0, red: 200, green: 200, white: 300, black: 400 };
+let token = null, me = null;
+try { token = localStorage.getItem('srfToken'); } catch {}
+
+// ---------- 3D ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
-document.body.appendChild(renderer.domElement);
+document.body.prepend(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 300);
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
-scene.add(new THREE.HemisphereLight('#ffffff', '#557755', 2.5));
-
-const lambert = (color) => new THREE.MeshLambertMaterial({ color });
-function box(x, y, z, w, h, d, color) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lambert(color));
+const mats = {};
+const mat = (c) => (mats[c] ||= new THREE.MeshLambertMaterial({ color: c }));
+function mesh(parent, geo, color, x, y, z) {
+  const m = new THREE.Mesh(geo, mat(color));
   m.position.set(x, y, z);
-  scene.add(m);
+  parent.add(m);
+  return m;
 }
-function label(text) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 96;
-  const g = c.getContext('2d');
-  g.font = 'bold 52px system-ui';
-  g.textAlign = 'center';
-  g.lineWidth = 8;
-  g.strokeStyle = '#1d2a44';
-  g.strokeText(text, 256, 64);
-  g.fillStyle = '#fff';
-  g.fillText(text, 256, 64);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
-  s.scale.set(6, 1.125, 1);
+const box = (p, x, y, z, w, h, d, c) => mesh(p, new THREE.BoxGeometry(w, h, d), c, x, y, z);
+const ball = (p, x, y, z, r, c) => mesh(p, new THREE.SphereGeometry(r, 16, 12), c, x, y, z);
+const tube = (p, x, y, z, r, h, c) => mesh(p, new THREE.CylinderGeometry(r, r, h, 10), c, x, y, z);
+
+function newScene() {
+  const s = new THREE.Scene();
+  s.background = new THREE.Color('#f3c891');
+  s.add(new THREE.HemisphereLight('#fff4dd', '#55704a', 2.2));
+  const sun = new THREE.DirectionalLight('#ffd9a0', 1.2);
+  sun.position.set(-8, 12, 10);
+  s.add(sun);
+  box(s, 0, -0.5, 0, 80, 1, 80, '#5f9a48');
   return s;
 }
-
-box(0, -0.5, 0, 60, 1, 60, '#6fae5a');
-// Jayga gulo andaj
-for (const [name, x, z, color] of [
-  ['Curzon Hall', 18, 18, '#a8432f'], ['TSC', 6, -10, '#d8c9a3'],
-  ['Arts Building', -10, -4, '#c7604a'], ['Central Library', -12, -16, '#1f6f8b'],
-  ['Shahid Minar', -2, 20, '#eeeeee']
-]) {
-  box(x, 1.5, z, 6, 3, 4, color);
-  const l = label(name);
-  l.position.set(x, 4, z);
-  scene.add(l);
+function textSprite(text, w, size, color) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 160;
+  const g = c.getContext('2d');
+  g.font = `900 ${size}px system-ui`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineWidth = 10;
+  g.strokeStyle = '#8a4a1e';
+  g.strokeText(text, 256, 80);
+  g.fillStyle = color;
+  g.fillText(text, 256, 80);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+  s.scale.set(w, w * 160 / 512, 1);
+  return s;
+}
+// Curzon Hall er moto lal dalan
+function hall(s, x, z) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  box(g, 0, 2.6, 0, 18, 5.2, 3, '#a8432f');
+  box(g, 0, 5.3, 0, 18.4, 0.25, 3.3, '#f0dcc0');
+  box(g, 0, 2.7, 0.1, 18.2, 0.2, 3.1, '#f0dcc0');
+  for (let i = -8; i <= 8; i += 1.6) for (const y of [1.2, 3.8]) {
+    box(g, i, y, 1.52, 0.8, 1.4, 0.05, '#4a1f18');
+    mesh(g, new THREE.CircleGeometry(0.4, 12, 0, Math.PI), '#4a1f18', i, y + 0.7, 1.55);
+  }
+  box(g, 0, 3.6, 0.4, 4, 7.2, 3, '#b54c35');
+  box(g, 0, 2, 1.95, 1.8, 3.4, 0.05, '#4a1f18');
+  for (const [tx, h] of [[-9, 6], [-2, 7.6], [2, 7.6], [9, 6]]) {
+    tube(g, tx, h / 2, 1.5, 0.45, h, '#a8432f');
+    ball(g, tx, h, 1.5, 0.6, '#e9cfa8');
+  }
+  ball(g, 0, 7.4, 0, 1.3, '#c7604a');
+  s.add(g);
+}
+function tree(s, x, z) {
+  tube(s, x, 1.4, z, 0.25, 2.8, '#7a5134');
+  for (const [dx, dy, r] of [[0, 3.4, 1.4], [-0.9, 2.9, 1], [0.9, 3, 1]]) ball(s, x + dx, dy, z, r, '#3f7f3c');
 }
 
-function player(color) {
+function character(type, outfit) {
   const p = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 0.8, 4, 12), lambert(color));
-  body.position.y = 0.9;
-  p.add(body);
-  scene.add(p);
+  const female = type === 'female';
+  const top = COLORS[outfit] || COLORS.classic;
+  const skin = '#d9a07a', hair = '#20160f';
+  for (const x of [-0.14, 0.14]) {
+    tube(p, x, 0.45, 0, 0.11, 0.9, female ? '#e8dcc4' : '#c8ad84');
+    box(p, x, 0.06, 0.06, 0.2, 0.12, 0.34, '#f2f2f2');
+  }
+  if (female) mesh(p, new THREE.CylinderGeometry(0.24, 0.42, 1, 16), top, 0, 1.15, 0); // kameez
+  else mesh(p, new THREE.CylinderGeometry(0.34, 0.27, 0.8, 16), top, 0, 1.28, 0);
+  for (const side of [-1, 1]) {
+    const arm = tube(p, side * 0.39, 1.3, 0, 0.08, 0.7, top);
+    arm.rotation.z = side * 0.14;
+    ball(p, side * 0.45, 0.91, 0, 0.09, skin);
+    ball(p, side * 0.09, 1.99, 0.25, 0.035, hair);
+  }
+  ball(p, 0, 1.96, 0, 0.28, skin);
+  ball(p, 0, 2.07, -0.05, 0.29, hair);
+  box(p, 0, 1.86, 0.27, 0.12, 0.03, 0.02, '#8a3b32');
+  if (female) {
+    box(p, 0, 1.75, -0.2, 0.48, 0.75, 0.14, hair);
+    box(p, 0, 1.55, 0.3, 0.55, 0.12, 0.05, '#e0a83a'); // orna
+  }
   return p;
 }
+
+// Home scene
+const home = newScene();
+hall(home, 0, -12);
+for (const [x, z] of [[-9, -3], [9, -3], [-12, -9], [12, -9], [-6.5, 2], [7, 3]]) tree(home, x, z);
+box(home, 0, 0.01, 0, 3, 0.02, 24, '#b9745a');
+const title = textSprite('SRF', 9, 140, '#fff4e0');
+title.position.set(0, 6.3, -7);
+home.add(title);
+let hero = null, heroKey = '';
+function setHero(p) {
+  if (heroKey === p.char + p.outfit) return;
+  heroKey = p.char + p.outfit;
+  if (hero) home.remove(hero);
+  hero = character(p.char, p.outfit);
+  hero.position.z = 2;
+  home.add(hero);
+}
+setHero({ char: 'male', outfit: 'classic' });
+
+// ---------- Profile & menu ----------
+async function api(url, data) {
+  const r = await fetch(url, { method: 'POST', body: JSON.stringify(data) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error);
+  return j;
+}
+function el(tag, text, onclick) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (onclick) e.onclick = onclick;
+  return e;
+}
+let openName = null;
+function show(p) {
+  me = p;
+  $('pname').textContent = p.name;
+  $('pid').textContent = p.id;
+  $('plevel').textContent = p.level;
+  $('coins').textContent = p.coins;
+  $('friends').replaceChildren(el('b', 'FRIENDS'), ...p.friends.map((f) => {
+    const d = el('div', f.name);
+    d.append(document.createElement('br'), f.id);
+    return d;
+  }));
+  if (!p.friends.length) $('friends').append(el('div', 'Add Friends chepe ID dao'));
+  setHero(p);
+  $('login').hidden = true;
+  if (openName) openPanel(openName);
+}
+async function act(url, data) {
+  try { show((await api(url, { token, ...data })).profile); }
+  catch (e) { alert(e.message); }
+}
+function row(text, label, onclick) {
+  const d = document.createElement('div');
+  d.className = 'row';
+  const b = el('button', label, onclick);
+  b.disabled = !onclick;
+  d.append(el('span', text), b);
+  return d;
+}
+const panels = {
+  Collection: () => me.owned.map((i) => row(i + ' outfit', me.outfit === i ? 'Pora ache' : 'Tomar')),
+  Characters: () => [['male', 'Male'], ['female', 'Female']].map(([id, n]) =>
+    row(n, me.char === id ? 'Selected' : 'Select', me.char === id ? null : () => act('/api/char', { char: id }))),
+  Shop: () => Object.keys(PRICE).filter((i) => PRICE[i]).map((i) =>
+    me.owned.includes(i) ? row(i + ' outfit', 'Kena') : row(i + ' outfit', '৳ ' + PRICE[i], () => act('/api/buy', { item: i }))),
+  Clothes: () => me.owned.map((i) =>
+    row(i + ' outfit', me.outfit === i ? 'Pora ache' : 'Poro', me.outfit === i ? null : () => act('/api/equip', { item: i }))),
+};
+function openPanel(name) {
+  openName = name;
+  $('panel').replaceChildren(row(name, 'X', () => { openName = null; $('panel').hidden = true; }), ...panels[name]());
+  $('panel').hidden = false;
+}
+for (const name of Object.keys(panels)) $('b' + name).onclick = () => me && openPanel(name);
+$('daily').onclick = () => act('/api/daily');
+$('add').onclick = () => {
+  const id = prompt('Bondhur 8 digit ID');
+  if (id) act('/api/friend', { id: id.trim() });
+};
+
+// ---------- Login ----------
+async function login(provider, credential) {
+  try {
+    const j = await api('/api/login', { provider, credential, name: $('uname').value });
+    token = j.token;
+    try { localStorage.setItem('srfToken', token); } catch {}
+    show(j.profile);
+  } catch (e) { $('err').textContent = e.message; }
+}
+function script(src, onload) {
+  const s = document.createElement('script');
+  s.src = src; s.onload = onload; document.head.append(s);
+}
+async function showLogin() {
+  $('login').hidden = false;
+  const c = await (await fetch('/api/config')).json();
+  if (c.google) script('https://accounts.google.com/gsi/client', () => {
+    google.accounts.id.initialize({ client_id: c.google, callback: (r) => login('google', r.credential) });
+    google.accounts.id.renderButton($('gbtn'), { width: 264 });
+  });
+  if (c.facebook) script('https://connect.facebook.net/en_US/sdk.js', () => {
+    FB.init({ appId: c.facebook, version: 'v21.0' });
+    $('fbbtn').hidden = false;
+    $('fbbtn').onclick = () => FB.login((r) => r.authResponse && login('facebook', r.authResponse.accessToken));
+  });
+}
+$('guest').onclick = () => login('guest');
+
+// ---------- Game ----------
+const world = newScene();
+hall(world, 0, -24);
+for (const [x, z] of [[-10, -4], [10, -4], [-16, 8], [16, 8], [-6, 16], [8, 18]]) tree(world, x, z);
+for (const [name, x, z, c] of [['TSC', 14, -12, '#d8c9a3'], ['Arts Building', -16, -10, '#c7604a'],
+  ['Central Library', -18, 16, '#1f6f8b'], ['Shahid Minar', 18, 18, '#eeeeee']]) {
+  box(world, x, 1.5, z, 6, 3, 4, c);
+  const l = textSprite(name, 8, 56, '#fff');
+  l.position.set(x, 4.2, z);
+  world.add(l);
+}
+let playing = false, ws = null, player = null, myId = null, timer = 0;
+const others = new Map();
+
 function sayHello(p) {
   if (p.userData.bubble) return;
-  const b = label('Hello!');
-  b.position.y = 2.6;
+  const b = textSprite('Hello!', 4, 80, '#fff');
+  b.position.y = 2.8;
   p.add(b);
   p.userData.bubble = b;
   setTimeout(() => { p.remove(b); p.userData.bubble = null; }, 2000);
 }
-
-const me = player('#e8633a');
-const others = new Map();
-const status = document.getElementById('status');
-let ws, myId = null;
-
-function moveOther(id, x, z) {
-  if (!others.has(id)) others.set(id, player('#7b5bd6'));
-  others.get(id).position.set(x, 0, z);
-}
 function removeOther(id) {
   const p = others.get(id);
-  if (p) { scene.remove(p); others.delete(id); }
+  if (p) { world.remove(p); others.delete(id); }
+}
+function moveOther(id, d) {
+  if (!others.has(id)) {
+    const p = character(d.char, d.outfit);
+    others.set(id, p);
+    world.add(p);
+  }
+  const p = others.get(id);
+  const dx = d.x - p.position.x, dz = d.z - p.position.z;
+  if (dx || dz) p.rotation.y = Math.atan2(dx, dz);
+  p.position.set(d.x, 0, d.z);
+}
+function clearOthers() {
+  myId = null;
+  for (const id of [...others.keys()]) removeOther(id);
 }
 function connect() {
-  status.textContent = 'Connecting...';
-  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
-  ws.onmessage = (e) => {
+  $('status').textContent = 'Connecting...';
+  const socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/?token=' + encodeURIComponent(token));
+  ws = socket;
+  socket.onmessage = (e) => {
+    if (socket !== ws) return;
     const m = JSON.parse(e.data);
     if (m.t === 'welcome') {
       myId = m.id;
-      for (const [id, p] of Object.entries(m.players)) if (id !== myId) moveOther(id, p.x, p.z);
-    } else if (m.t === 'move') moveOther(m.id, m.x, m.z);
+      for (const [id, d] of Object.entries(m.players)) if (id !== myId) moveOther(id, d);
+    } else if (m.t === 'move') moveOther(m.id, m);
     else if (m.t === 'hello' && others.has(m.id)) sayHello(others.get(m.id));
     else if (m.t === 'leave') removeOther(m.id);
   };
-  ws.onclose = () => {
-    myId = null;
-    for (const id of [...others.keys()]) removeOther(id);
-    status.textContent = 'Offline. Abar try hocche...';
-    setTimeout(connect, 5000);
+  socket.onclose = () => {
+    if (socket !== ws) return;
+    clearOthers();
+    $('status').textContent = 'Offline. Abar try hocche...';
+    setTimeout(() => { if (playing && socket === ws) connect(); }, 5000);
   };
 }
-const send = (m) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
-document.getElementById('hello').onclick = () => { sayHello(me); send({ t: 'hello' }); };
+const send = (m) => { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
+$('hello').onclick = () => { sayHello(player); send({ t: 'hello' }); };
+function setPlaying(on) {
+  playing = on;
+  $('home').hidden = on;
+  $('game').hidden = !on;
+  if (on) {
+    if (player) world.remove(player);
+    player = character(me.char, me.outfit);
+    world.add(player);
+    connect();
+  } else {
+    const old = ws;
+    ws = null;
+    old?.close();
+    clearOthers();
+  }
+}
+$('go').onclick = () => me && setPlaying(true);
+$('back').onclick = () => setPlaying(false);
 
+// ---------- Touch ----------
 let pointer = null, sx = 0, sy = 0, dx = 0, dz = 0;
-const el = renderer.domElement;
-el.addEventListener('pointerdown', (e) => {
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', (e) => {
   if (pointer !== null) return;
   pointer = e.pointerId; sx = e.clientX; sy = e.clientY;
-  el.setPointerCapture(pointer);
+  cv.setPointerCapture(pointer);
 });
-el.addEventListener('pointermove', (e) => {
+cv.addEventListener('pointermove', (e) => {
   if (e.pointerId !== pointer) return;
+  if (!playing) { if (hero) hero.rotation.y = (e.clientX - sx) / 60; return; } // ghuraye dekho
   dx = (e.clientX - sx) / 60; dz = (e.clientY - sy) / 60;
   const len = Math.hypot(dx, dz);
   if (len > 1) { dx /= len; dz /= len; }
 });
 const stop = (e) => { if (e.pointerId === pointer) { pointer = null; dx = dz = 0; } };
-el.addEventListener('pointerup', stop);
-el.addEventListener('pointercancel', stop);
+cv.addEventListener('pointerup', stop);
+cv.addEventListener('pointercancel', stop);
 
 const clamp = (v) => Math.max(-28, Math.min(28, v));
 const clock = new THREE.Clock();
-let timer = 0;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
-  me.position.x = clamp(me.position.x + dx * 7 * dt);
-  me.position.z = clamp(me.position.z + dz * 7 * dt);
-  camera.position.set(me.position.x, 10, me.position.z + 11);
-  camera.lookAt(me.position.x, 1, me.position.z);
+  if (!playing) {
+    camera.position.set(Math.sin(clock.elapsedTime * 0.3) * 0.6, 2.4, 8.5);
+    camera.lookAt(0, 2.3, 0);
+    renderer.render(home, camera);
+    return;
+  }
+  player.position.x = clamp(player.position.x + dx * 7 * dt);
+  player.position.z = clamp(player.position.z + dz * 7 * dt);
+  if (dx || dz) player.rotation.y = Math.atan2(dx, dz);
+  camera.position.set(player.position.x, 8, player.position.z + 10);
+  camera.lookAt(player.position.x, 1, player.position.z);
   timer += dt;
   if (timer > 0.1 && myId) {
     timer = 0;
-    send({ t: 'move', x: me.position.x, z: me.position.z });
-    status.textContent = 'Online: ' + (others.size + 1) + ' jon';
+    send({ t: 'move', x: player.position.x, z: player.position.z });
+    $('status').textContent = 'Online: ' + (others.size + 1) + ' jon';
   }
-  renderer.render(scene, camera);
+  renderer.render(world, camera);
 });
-connect();
+
+if (token) api('/api/me', { token }).then((j) => show(j.profile)).catch(showLogin);
+else showLogin();
 </script>
 </body>
 </html>
