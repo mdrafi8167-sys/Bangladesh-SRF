@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Bangladesh SRF</title>
+<title>Bangladesh SF</title>
 <style>
 body{margin:0;overflow:hidden;background:#f3c891;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation;user-select:none;font-size:14px}
 [hidden]{display:none!important}
@@ -17,7 +17,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;
 #friends{left:10px;top:66px;width:170px;max-height:55vh;overflow:auto}
 #panel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,80vw);max-height:80vh;overflow:auto}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
-#login{position:fixed;inset:0;background:rgba(10,16,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#login{position:fixed;inset:0;padding:16px;box-sizing:border-box;text-align:center;background:rgba(10,16,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #login input{width:240px;padding:12px;border-radius:10px;border:0;font-size:16px}
 #login button{width:264px}
 #status{left:10px;top:10px}
@@ -159,7 +159,7 @@ const home = newScene();
 hall(home, 0, -12);
 for (const [x, z] of [[-9, -3], [9, -3], [-12, -9], [12, -9], [-6.5, 2], [7, 3]]) tree(home, x, z);
 box(home, 0, 0.01, 0, 3, 0.02, 24, '#b9745a');
-const title = textSprite('SRF', 9, 140, '#fff4e0');
+const title = textSprite('SF', 9, 140, '#fff4e0');
 title.position.set(0, 6.3, -7);
 home.add(title);
 let hero = null, heroKey = '';
@@ -176,7 +176,10 @@ setHero({ char: 'male', outfit: 'classic' });
 // ---------- Profile & menu ----------
 async function api(url, data) {
   const r = await fetch(url, { method: 'POST', body: JSON.stringify(data) });
-  const j = await r.json();
+  const text = await r.text();
+  let j;
+  try { j = JSON.parse(text); }
+  catch { throw new Error('Server theke uttor ashe nai (code ' + r.status + '). Render e Web Service hisebe deploy hoyeche kina dekho.'); }
   if (!r.ok) throw new Error(j.error);
   return j;
 }
@@ -371,7 +374,7 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (!playing) {
-    camera.position.set(Math.sin(clock.elapsedTime * 0.3) * 0.6, 2.4, 8.5);
+    camera.position.set(Math.sin(clock.elapsedTime * 0.3) * 0.6, 2.4, Math.max(8.5, 2 + 9 / camera.aspect)); // portrait e pichhe jao
     camera.lookAt(0, 2.3, 0);
     renderer.render(home, camera);
     return;
