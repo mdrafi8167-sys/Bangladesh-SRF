@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>DU Campus</title>
+<title>Bangladesh SRF</title>
 <style>
 body{margin:0;overflow:hidden;font-family:system-ui,sans-serif;touch-action:none;user-select:none}
 canvas{display:block}
-#status{position:fixed;left:12px;top:12px;background:#1d2a44;color:#fff;padding:6px 12px;border-radius:10px}
+#name{position:fixed;left:50%;top:12px;transform:translateX(-50%);color:#1d2a44;font-size:20px;font-weight:800;white-space:nowrap;pointer-events:none}
+#status{position:fixed;left:12px;top:44px;background:#1d2a44;color:#fff;padding:6px 12px;border-radius:10px}
 #hello{position:fixed;right:20px;bottom:24px;width:96px;height:64px;border:0;border-radius:16px;background:#ffd166;font-size:18px;font-weight:700}
 </style>
 </head>
 <body>
+<div id="name">Bangladesh SRF</div>
 <div id="status">Loading...</div>
 <button id="hello">Hello</button>
 <script type="module">
