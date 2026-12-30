@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="bn-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>DU Campus</title>
+<style>
+body{margin:0;overflow:hidden;font-family:system-ui,sans-serif;touch-action:none;user-select:none}
+canvas{display:block}
+#status{position:fixed;left:12px;top:12px;background:#1d2a44;color:#fff;padding:6px 12px;border-radius:10px}
+#hello{position:fixed;right:20px;bottom:24px;width:96px;height:64px;border:0;border-radius:16px;background:#ffd166;font-size:18px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="status">Loading...</div>
+<button id="hello">Hello</button>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#8fd0f0');
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 200);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+scene.add(new THREE.HemisphereLight('#ffffff', '#557755', 2.5));
+
+const lambert = (color) => new THREE.MeshLambertMaterial({ color });
+function box(x, y, z, w, h, d, color) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lambert(color));
+  m.position.set(x, y, z);
+  scene.add(m);
+}
+function label(text) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 96;
+  const g = c.getContext('2d');
+  g.font = 'bold 52px system-ui';
+  g.textAlign = 'center';
+  g.lineWidth = 8;
+  g.strokeStyle = '#1d2a44';
+  g.strokeText(text, 256, 64);
+  g.fillStyle = '#fff';
+  g.fillText(text, 256, 64);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+  s.scale.set(6, 1.125, 1);
+  return s;
+}
+
+box(0, -0.5, 0, 60, 1, 60, '#6fae5a');
+// Jayga gulo andaj
+for (const [name, x, z, color] of [
+  ['Curzon Hall', 18, 18, '#a8432f'], ['TSC', 6, -10, '#d8c9a3'],
+  ['Arts Building', -10, -4, '#c7604a'], ['Central Library', -12, -16, '#1f6f8b'],
+  ['Shahid Minar', -2, 20, '#eeeeee']
+]) {
+  box(x, 1.5, z, 6, 3, 4, color);
+  const l = label(name);
+  l.position.set(x, 4, z);
+  scene.add(l);
+}
+
+function player(color) {
+  const p = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 0.8, 4, 12), lambert(color));
+  body.position.y = 0.9;
+  p.add(body);
+  scene.add(p);
+  return p;
+}
+function sayHello(p) {
+  if (p.userData.bubble) return;
+  const b = label('Hello!');
+  b.position.y = 2.6;
+  p.add(b);
+  p.userData.bubble = b;
+  setTimeout(() => { p.remove(b); p.userData.bubble = null; }, 2000);
+}
+
+const me = player('#e8633a');
+const others = new Map();
+const status = document.getElementById('status');
+let ws, myId = null;
+
+function moveOther(id, x, z) {
+  if (!others.has(id)) others.set(id, player('#7b5bd6'));
+  others.get(id).position.set(x, 0, z);
+}
+function removeOther(id) {
+  const p = others.get(id);
+  if (p) { scene.remove(p); others.delete(id); }
+}
+function connect() {
+  status.textContent = 'Connecting...';
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.t === 'welcome') {
+      myId = m.id;
+      for (const [id, p] of Object.entries(m.players)) if (id !== myId) moveOther(id, p.x, p.z);
+    } else if (m.t === 'move') moveOther(m.id, m.x, m.z);
+    else if (m.t === 'hello' && others.has(m.id)) sayHello(others.get(m.id));
+    else if (m.t === 'leave') removeOther(m.id);
+  };
+  ws.onclose = () => {
+    myId = null;
+    for (const id of [...others.keys()]) removeOther(id);
+    status.textContent = 'Offline. Abar try hocche...';
+    setTimeout(connect, 5000);
+  };
+}
+const send = (m) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
+document.getElementById('hello').onclick = () => { sayHello(me); send({ t: 'hello' }); };
+
+let pointer = null, sx = 0, sy = 0, dx = 0, dz = 0;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', (e) => {
+  if (pointer !== null) return;
+  pointer = e.pointerId; sx = e.clientX; sy = e.clientY;
+  el.setPointerCapture(pointer);
+});
+el.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== pointer) return;
+  dx = (e.clientX - sx) / 60; dz = (e.clientY - sy) / 60;
+  const len = Math.hypot(dx, dz);
+  if (len > 1) { dx /= len; dz /= len; }
+});
+const stop = (e) => { if (e.pointerId === pointer) { pointer = null; dx = dz = 0; } };
+el.addEventListener('pointerup', stop);
+el.addEventListener('pointercancel', stop);
+
+const clamp = (v) => Math.max(-28, Math.min(28, v));
+const clock = new THREE.Clock();
+let timer = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  me.position.x = clamp(me.position.x + dx * 7 * dt);
+  me.position.z = clamp(me.position.z + dz * 7 * dt);
+  camera.position.set(me.position.x, 10, me.position.z + 11);
+  camera.lookAt(me.position.x, 1, me.position.z);
+  timer += dt;
+  if (timer > 0.1 && myId) {
+    timer = 0;
+    send({ t: 'move', x: me.position.x, z: me.position.z });
+    status.textContent = 'Online: ' + (others.size + 1) + ' jon';
+  }
+  renderer.render(scene, camera);
+});
+connect();
+</script>
+</body>
+</html>
