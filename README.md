@@ -1,4 +1,4 @@
-# DU Campus Game (browser starter)
+# Bangladesh SRF (browser starter)
 
 1. GitHub: notun repo te index.html, server.js, package.json upload koro (root e).
 2. Render: New > Web Service > repo select. Build: npm install, Start: npm start
