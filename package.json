@@ -1,5 +1,5 @@
 {
-  "name": "bangladesh-srf",
+  "name": "bangladesh-sf",
   "version": "0.1.0",
   "main": "server.js",
   "engines": { "node": ">=18" },
